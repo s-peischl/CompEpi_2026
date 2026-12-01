@@ -70,8 +70,13 @@ A mutant strain appears in a population where a resident strain is endemic.
 
 Examples: SARS-CoV-2 variants replacing each other; seasonal influenza lineages; myxoma virus in Australian rabbits.
 
-## Two strains, one pool of susceptibles
+## Two strains, one pool of susceptibles {.smaller}
 
+:::: {.columns}
+::: {.column width="48%"}
+![](img/sk_two_strain.svg){width="100%"}
+:::
+::: {.column width="52%"}
 $$
 \begin{aligned}
 \frac{dS}{dt}   &= \mu - (\beta_1 I_1 + \beta_2 I_2) S - \mu S \\[4pt]
@@ -80,9 +85,9 @@ $$
 \end{aligned}
 $$
 
-. . .
-
 Each strain alone: $R_0^{(i)} = \dfrac{\beta_i}{\gamma_i + \mu}$, with endemic equilibrium $S^* = 1/R_0^{(i)}$.
+:::
+::::
 
 ::: notes
 This is the SIR with demography from Lecture 1, just with two I compartments. Ask: why do we need births for this question? (Without births there is no endemic resident to invade.)
@@ -138,19 +143,22 @@ and $\beta_2/(\gamma_2 + \mu) = R_0^{(2)}$, which gives $\lambda = (\gamma_2+\mu
 
 ## Why only one strain survives {.smaller}
 
+:::: {.columns}
+::: {.column width="55%"}
 Each strain alone would push susceptibles down to its own level:
 
 $$
 S^*_1 = 1/R_0^{(1)}, \qquad S^*_2 = 1/R_0^{(2)}
 $$
 
-. . .
-
 - Strain $i$ grows only if $S > S^*_i$.
 - The strain with the larger $R_0$ pushes $S$ *below* the level the other strain needs.
 - So the other strain declines. Both can only coexist if $S^*_1 = S^*_2$ exactly.
-
-. . .
+:::
+::: {.column width="45%"}
+![](img/sk_exclusion.svg){width="100%"}
+:::
+::::
 
 This is **competitive exclusion**, the same logic as resource competition in ecology. The strain that tolerates the lowest resource level wins. Here the resource is susceptible hosts.
 
@@ -206,6 +214,8 @@ $$
 
 ## So why don't pathogens maximise $R_0$ without limit? {.smaller}
 
+:::: {.columns}
+::: {.column width="45%"}
 Pathogens that replicate faster
 
 - transmit better: $\beta$ goes up, **but**
@@ -214,8 +224,13 @@ Pathogens that replicate faster
 $$
 R_0(\alpha) = \frac{\beta(\alpha)}{\gamma + \mu + \alpha}
 $$
+:::
+::: {.column width="55%"}
+![](img/sk_virulence.svg){width="100%"}
 
-. . .
+$R_0$ = transmission rate × duration. Both ends lose.
+:::
+::::
 
 This is the **transmission–virulence trade-off** (Anderson & May 1982; Alizon et al. 2009).
 
@@ -336,6 +351,35 @@ But where does the $I_S \to I_R$ arrow come from? From evolution **inside one pa
 
 # Part 2 · Within a host {background-color="#2C3E50"}
 
+## What is a target cell? {.smaller}
+
+A virus cannot copy itself. It has to get **inside a host cell** and use that cell's machinery. A **target cell** is a cell the virus *can* infect: it carries the receptor the virus uses to enter.
+
+| Virus | Target cells | Receptor |
+|---|---|---|
+| HIV | CD4⁺ T helper cells (immune system) | CD4 + CCR5 or CXCR4 |
+| Influenza A | epithelial cells lining the airways | sialic acid |
+| SARS-CoV-2 | airway and lung epithelial cells | ACE2 |
+| Hepatitis B, C | liver cells (hepatocytes) | NTCP; CD81 and others |
+
+. . .
+
+The body keeps making new target cells, and they die naturally. Infection turns them into **virus factories** that die sooner.
+
+::: notes
+Point: the virus is not a free-living replicator like a bacterium. Its growth is limited by the supply of cells it can infect, just as an epidemic is limited by the supply of susceptibles. HIV kills the very cells it needs (CD4 counts fall), which is why "target-cell limitation" is a natural first model. For bacteria or tumours the analogous resource is nutrients or space.
+:::
+
+## One round of infection inside the host
+
+![](img/sk_virus_cycle.svg){width="100%"}
+
+The virus *uses up* target cells as it spreads. Like susceptibles in an epidemic, target cells can run out: **target-cell limitation**.
+
+::: notes
+Walk through the cycle once, pointing at each rate: lambda (supply), beta (infection), p (production), delta (death of infected cells), c (clearance of free virus). HIV numbers: infected cells live about 1 day, free virus about 1 hour (c ~ 23/day), each infected cell releases thousands of virions. The immune response is ignored here; adding it is a project.
+:::
+
 ## The same structure, one level down
 
 | Between hosts | Within a host |
@@ -349,15 +393,28 @@ But where does the $I_S \to I_R$ arrow come from? From evolution **inside one pa
 
 ## The target-cell model
 
+:::: {.columns}
+::: {.column width="56%"}
+![](img/sk_target_cell_model.svg){width="100%"}
+:::
+::: {.column width="44%"}
 $$
-\frac{dT}{dt} = \lambda - dT - \beta T V, \qquad
-\frac{dI}{dt} = \beta T V - \delta I, \qquad
-\frac{dV}{dt} = p I - c V
+\begin{aligned}
+\frac{dT}{dt} &= \underbrace{\lambda}_{\text{supply}} - \underbrace{dT}_{\text{death}} - \underbrace{\beta T V}_{\text{infection}} \\[4pt]
+\frac{dI}{dt} &= \beta T V - \underbrace{\delta I}_{\text{death}} \\[4pt]
+\frac{dV}{dt} &= \underbrace{p I}_{\text{release}} - \underbrace{c V}_{\text{clearance}}
+\end{aligned}
 $$
 
-. . .
+Without virus: $T_0 = \lambda/d$.
+:::
+::::
 
-Within-host basic reproduction number:
+## Within-host $R_0$
+
+Follow **one infected cell** in a fresh host:
+
+![](img/sk_r0_chain.svg){width="80%" fig-align="center"}
 
 $$
 R_0 = \underbrace{\frac{\lambda}{d}}_{\text{target cells}}\;\cdot\;
@@ -365,8 +422,6 @@ R_0 = \underbrace{\frac{\lambda}{d}}_{\text{target cells}}\;\cdot\;
 \underbrace{\frac{p}{\delta}}_{\text{virions per cell}}\;\cdot\;
 \underbrace{\frac{1}{c}}_{\text{virion lifetime}}
 $$
-
-The chronic infection settles at $T^* = T_0/R_0$, just as $S^* = 1/R_0$ in SIR.
 
 ::: notes
 Perelson 2002 Nat Rev Immunol; Nowak & May 2000 "Virus Dynamics". Read R0 as a chain: one infected cell makes p/delta virions, each lives 1/c and infects at rate beta*T0.
@@ -416,17 +471,41 @@ $$
 
 **Keep this in mind:** when treatment starts, target cells are *depleted*. That will matter in a few slides.
 
-## Drug and resistance
+## Drug and resistance {.smaller}
 
-- The drug blocks infection: $\beta \to (1 - \varepsilon)\beta$, with $\varepsilon(D) = \dfrac{D}{D + \mathrm{IC}_{50}}$.
-- The resistant mutant
-  - pays a fitness **cost** $\kappa$: $\beta_M = (1 - \kappa)\beta$,
-  - needs a **$\rho$-fold** higher dose: $\varepsilon_M(D) = \dfrac{D}{D + \rho\,\mathrm{IC}_{50}}$,
-  - arises with probability $u$ per infection.
+:::: {.columns}
+::: {.column width="52%"}
+**What the drug does.** Many antivirals (e.g. HIV reverse-transcriptase inhibitors) stop *new* cells from being infected. Cells that are already infected keep producing virus until they die.
 
-. . .
+In the model: $\beta \to (1 - \varepsilon)\beta$, where $\varepsilon(D) = \dfrac{D}{D + \mathrm{IC}_{50}}$ is the fraction of infections blocked at dose $D$.
 
-Before treatment, mutants are already present at **mutation–selection balance**. That is standing variation, as in the Day 1 exercise.
+**The resistant mutant**
+
+- pays a fitness **cost** $\kappa$: $\beta_M = (1 - \kappa)\beta$,
+- needs a **$\rho$-fold** higher dose: $\varepsilon_M(D) = \dfrac{D}{D + \rho\,\mathrm{IC}_{50}}$,
+- arises with probability $u$ per infection.
+:::
+::: {.column width="48%"}
+```{r}
+#| label: dose-response
+#| fig-width: 6
+#| fig-height: 5
+dd <- 10^seq(-2, 3, length.out = 300)
+dr <- rbind(data.frame(D = dd, eps = dd / (dd + 1), virus = "wild type"),
+            data.frame(D = dd, eps = dd / (dd + 10), virus = "resistant"))
+ggplot(dr, aes(D, eps, colour = virus)) +
+  geom_line(linewidth = 1.5) +
+  geom_hline(yintercept = 0.5, linetype = "dotted") +
+  annotate("text", x = 1, y = 0.56, label = "IC[50]", parse = TRUE, size = 6, hjust = 1.1) +
+  annotate("text", x = 10, y = 0.44, label = "rho %.% IC[50]", parse = TRUE, size = 6, hjust = -0.1) +
+  scale_x_log10(breaks = 10^(-2:3), labels = c("0.01", "0.1", "1", "10", "100", "1000")) +
+  scale_y_continuous(labels = scales::percent) +
+  scale_colour_manual(values = c(`wild type` = col_wt, resistant = col_rm)) +
+  labs(x = expression("Dose (multiples of " * IC[50] * ")"), y = "Infections blocked", colour = NULL) +
+  theme(legend.position = "top")
+```
+:::
+::::
 
 ```{r}
 #| label: wh-model
@@ -454,6 +533,8 @@ treat <- function(D, days = 365) as.data.frame(ode(eq, seq(0, days, 0.5), wh, re
 ```
 
 ## How many mutants before treatment? {.smaller}
+
+Resistant mutants are already present **before** treatment starts: standing variation, as in the Day 1 exercise.
 
 At the chronic equilibrium, the wild type exactly replaces itself. The mutant, with cost $\kappa$, replaces only a fraction $1 - \kappa$ of itself, and is resupplied by mutation:
 
@@ -519,6 +600,14 @@ $$
 
 - $D_x$ is small when the cost $\kappa$ is small: **cheap resistance is favoured by almost any dose**.
 - $D_x$ exists only if $\rho(1-\kappa) > 1$, i.e. resistance must outweigh its cost.
+
+## Four dose zones
+
+![](img/sk_dose_zones.svg){width="100%"}
+
+- **Low dose:** the drug barely matters, and the cheaper wild type wins.
+- **Between $D_x$ and $D_W$:** both could grow alone, but the resistant strain has the larger $R$, so it wins the competition (Part 1 logic).
+- **Above $D_M$:** neither strain can replace itself, and the infection is cleared.
 
 ## The selection window is only part of the story
 
