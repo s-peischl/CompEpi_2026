@@ -277,7 +277,7 @@
     "href": "slides/L3-pathogen-evolution.html#two-strains-one-pool-of-susceptibles",
     "title": "Pathogen evolution, between and within hosts",
     "section": "Two strains, one pool of susceptibles",
-    "text": "Two strains, one pool of susceptibles\n\\[\n\\begin{aligned}\n\\frac{dS}{dt}   &= \\mu - (\\beta_1 I_1 + \\beta_2 I_2) S - \\mu S \\\\[4pt]\n\\frac{dI_i}{dt} &= \\beta_i S I_i - (\\gamma_i + \\mu) I_i \\qquad i = 1, 2 \\\\[4pt]\n\\frac{dR}{dt}   &= \\gamma_1 I_1 + \\gamma_2 I_2 - \\mu R\n\\end{aligned}\n\\]\n\nEach strain alone: \\(R_0^{(i)} = \\dfrac{\\beta_i}{\\gamma_i + \\mu}\\), with endemic equilibrium \\(S^* = 1/R_0^{(i)}\\).\n\nThis is the SIR with demography from Lecture 1, just with two I compartments. Ask: why do we need births for this question? (Without births there is no endemic resident to invade.)"
+    "text": "Two strains, one pool of susceptibles\n\n\n\n\n\\[\n\\begin{aligned}\n\\frac{dS}{dt}   &= \\mu - (\\beta_1 I_1 + \\beta_2 I_2) S - \\mu S \\\\[4pt]\n\\frac{dI_i}{dt} &= \\beta_i S I_i - (\\gamma_i + \\mu) I_i \\qquad i = 1, 2 \\\\[4pt]\n\\frac{dR}{dt}   &= \\gamma_1 I_1 + \\gamma_2 I_2 - \\mu R\n\\end{aligned}\n\\]\nEach strain alone: \\(R_0^{(i)} = \\dfrac{\\beta_i}{\\gamma_i + \\mu}\\), with endemic equilibrium \\(S^* = 1/R_0^{(i)}\\).\n\n\nThis is the SIR with demography from Lecture 1, just with two I compartments. Ask: why do we need births for this question? (Without births there is no endemic resident to invade.)"
   },
   {
     "objectID": "slides/L3-pathogen-evolution.html#invasion-analysis",
@@ -298,7 +298,7 @@
     "href": "slides/L3-pathogen-evolution.html#why-only-one-strain-survives",
     "title": "Pathogen evolution, between and within hosts",
     "section": "Why only one strain survives",
-    "text": "Why only one strain survives\nEach strain alone would push susceptibles down to its own level:\n\\[\nS^*_1 = 1/R_0^{(1)}, \\qquad S^*_2 = 1/R_0^{(2)}\n\\]\n\n\nStrain \\(i\\) grows only if \\(S &gt; S^*_i\\).\nThe strain with the larger \\(R_0\\) pushes \\(S\\) below the level the other strain needs.\nSo the other strain declines. Both can only coexist if \\(S^*_1 = S^*_2\\) exactly.\n\n\n\nThis is competitive exclusion, the same logic as resource competition in ecology. The strain that tolerates the lowest resource level wins. Here the resource is susceptible hosts.\nCoexistence needs something more: partial cross-immunity, different host groups, or space. That is good project material."
+    "text": "Why only one strain survives\n\n\nEach strain alone would push susceptibles down to its own level:\n\\[\nS^*_1 = 1/R_0^{(1)}, \\qquad S^*_2 = 1/R_0^{(2)}\n\\]\n\nStrain \\(i\\) grows only if \\(S &gt; S^*_i\\).\nThe strain with the larger \\(R_0\\) pushes \\(S\\) below the level the other strain needs.\nSo the other strain declines. Both can only coexist if \\(S^*_1 = S^*_2\\) exactly.\n\n\n\n\nThis is competitive exclusion, the same logic as resource competition in ecology. The strain that tolerates the lowest resource level wins. Here the resource is susceptible hosts.\nCoexistence needs something more: partial cross-immunity, different host groups, or space. That is good project material."
   },
   {
     "objectID": "slides/L3-pathogen-evolution.html#lower-transmission-but-it-still-wins",
@@ -319,7 +319,7 @@
     "href": "slides/L3-pathogen-evolution.html#so-why-dont-pathogens-maximise-r_0-without-limit",
     "title": "Pathogen evolution, between and within hosts",
     "section": "So why don’t pathogens maximise \\(R_0\\) without limit?",
-    "text": "So why don’t pathogens maximise \\(R_0\\) without limit?\nPathogens that replicate faster\n\ntransmit better: \\(\\beta\\) goes up, but\nharm or kill their host sooner: virulence \\(\\alpha\\) goes up, which shortens the infectious period.\n\n\\[\nR_0(\\alpha) = \\frac{\\beta(\\alpha)}{\\gamma + \\mu + \\alpha}\n\\]\n\nThis is the transmission–virulence trade-off (Anderson & May 1982; Alizon et al. 2009)."
+    "text": "So why don’t pathogens maximise \\(R_0\\) without limit?\n\n\nPathogens that replicate faster\n\ntransmit better: \\(\\beta\\) goes up, but\nharm or kill their host sooner: virulence \\(\\alpha\\) goes up, which shortens the infectious period.\n\n\\[\nR_0(\\alpha) = \\frac{\\beta(\\alpha)}{\\gamma + \\mu + \\alpha}\n\\]\n\n\n\\(R_0\\) = transmission rate × duration. Both ends lose.\n\nThis is the transmission–virulence trade-off (Anderson & May 1982; Alizon et al. 2009)."
   },
   {
     "objectID": "slides/L3-pathogen-evolution.html#a-simple-trade-off-gives-intermediate-virulence",
@@ -357,6 +357,20 @@
     "text": "Bridge: resistance spreading between hosts\n\n\n\n\nPart 1’s two-strain model, with treatment:\n\n\\(I_S\\): infected with a drug-sensitive strain. Treated, so they recover fast.\n\\(I_R\\): infected with a resistant strain, which treatment does not help.\nEmergence: resistance arises within treated hosts, \\(I_S \\to I_R\\).\n\nTreatment lowers \\(R_0\\) of the sensitive strain, so by Part 1 it hands the advantage to the resistant strain.\n\n\nBut where does the \\(I_S \\to I_R\\) arrow come from? From evolution inside one patient. That is Part 2."
   },
   {
+    "objectID": "slides/L3-pathogen-evolution.html#what-is-a-target-cell",
+    "href": "slides/L3-pathogen-evolution.html#what-is-a-target-cell",
+    "title": "Pathogen evolution, between and within hosts",
+    "section": "What is a target cell?",
+    "text": "What is a target cell?\nA virus cannot copy itself. It has to get inside a host cell and use that cell’s machinery. A target cell is a cell the virus can infect: it carries the receptor the virus uses to enter.\n\n\n\nVirus\nTarget cells\nReceptor\n\n\n\n\nHIV\nCD4⁺ T helper cells (immune system)\nCD4 + CCR5 or CXCR4\n\n\nInfluenza A\nepithelial cells lining the airways\nsialic acid\n\n\nSARS-CoV-2\nairway and lung epithelial cells\nACE2\n\n\nHepatitis B, C\nliver cells (hepatocytes)\nNTCP; CD81 and others\n\n\n\n\nThe body keeps making new target cells, and they die naturally. Infection turns them into virus factories that die sooner.\n\nPoint: the virus is not a free-living replicator like a bacterium. Its growth is limited by the supply of cells it can infect, just as an epidemic is limited by the supply of susceptibles. HIV kills the very cells it needs (CD4 counts fall), which is why “target-cell limitation” is a natural first model. For bacteria or tumours the analogous resource is nutrients or space."
+  },
+  {
+    "objectID": "slides/L3-pathogen-evolution.html#one-round-of-infection-inside-the-host",
+    "href": "slides/L3-pathogen-evolution.html#one-round-of-infection-inside-the-host",
+    "title": "Pathogen evolution, between and within hosts",
+    "section": "One round of infection inside the host",
+    "text": "One round of infection inside the host\n\nThe virus uses up target cells as it spreads. Like susceptibles in an epidemic, target cells can run out: target-cell limitation.\n\nWalk through the cycle once, pointing at each rate: lambda (supply), beta (infection), p (production), delta (death of infected cells), c (clearance of free virus). HIV numbers: infected cells live about 1 day, free virus about 1 hour (c ~ 23/day), each infected cell releases thousands of virions. The immune response is ignored here; adding it is a project."
+  },
+  {
     "objectID": "slides/L3-pathogen-evolution.html#the-same-structure-one-level-down",
     "href": "slides/L3-pathogen-evolution.html#the-same-structure-one-level-down",
     "title": "Pathogen evolution, between and within hosts",
@@ -368,7 +382,14 @@
     "href": "slides/L3-pathogen-evolution.html#the-target-cell-model",
     "title": "Pathogen evolution, between and within hosts",
     "section": "The target-cell model",
-    "text": "The target-cell model\n\\[\n\\frac{dT}{dt} = \\lambda - dT - \\beta T V, \\qquad\n\\frac{dI}{dt} = \\beta T V - \\delta I, \\qquad\n\\frac{dV}{dt} = p I - c V\n\\]\n\nWithin-host basic reproduction number:\n\\[\nR_0 = \\underbrace{\\frac{\\lambda}{d}}_{\\text{target cells}}\\;\\cdot\\;\n\\underbrace{\\beta}_{\\text{infection}}\\;\\cdot\\;\n\\underbrace{\\frac{p}{\\delta}}_{\\text{virions per cell}}\\;\\cdot\\;\n\\underbrace{\\frac{1}{c}}_{\\text{virion lifetime}}\n\\]\nThe chronic infection settles at \\(T^* = T_0/R_0\\), just as \\(S^* = 1/R_0\\) in SIR.\n\nPerelson 2002 Nat Rev Immunol; Nowak & May 2000 “Virus Dynamics”. Read R0 as a chain: one infected cell makes p/delta virions, each lives 1/c and infects at rate beta*T0."
+    "text": "The target-cell model\n\n\n\n\n\\[\n\\begin{aligned}\n\\frac{dT}{dt} &= \\underbrace{\\lambda}_{\\text{supply}} - \\underbrace{dT}_{\\text{death}} - \\underbrace{\\beta T V}_{\\text{infection}} \\\\[4pt]\n\\frac{dI}{dt} &= \\beta T V - \\underbrace{\\delta I}_{\\text{death}} \\\\[4pt]\n\\frac{dV}{dt} &= \\underbrace{p I}_{\\text{release}} - \\underbrace{c V}_{\\text{clearance}}\n\\end{aligned}\n\\]\nWithout virus: \\(T_0 = \\lambda/d\\)."
+  },
+  {
+    "objectID": "slides/L3-pathogen-evolution.html#within-host-r_0",
+    "href": "slides/L3-pathogen-evolution.html#within-host-r_0",
+    "title": "Pathogen evolution, between and within hosts",
+    "section": "Within-host \\(R_0\\)",
+    "text": "Within-host \\(R_0\\)\nFollow one infected cell in a fresh host:\n\n\\[\nR_0 = \\underbrace{\\frac{\\lambda}{d}}_{\\text{target cells}}\\;\\cdot\\;\n\\underbrace{\\beta}_{\\text{infection}}\\;\\cdot\\;\n\\underbrace{\\frac{p}{\\delta}}_{\\text{virions per cell}}\\;\\cdot\\;\n\\underbrace{\\frac{1}{c}}_{\\text{virion lifetime}}\n\\]\n\nPerelson 2002 Nat Rev Immunol; Nowak & May 2000 “Virus Dynamics”. Read R0 as a chain: one infected cell makes p/delta virions, each lives 1/c and infects at rate beta*T0."
   },
   {
     "objectID": "slides/L3-pathogen-evolution.html#within-host-r_0-step-by-step",
@@ -389,14 +410,14 @@
     "href": "slides/L3-pathogen-evolution.html#drug-and-resistance",
     "title": "Pathogen evolution, between and within hosts",
     "section": "Drug and resistance",
-    "text": "Drug and resistance\n\nThe drug blocks infection: \\(\\beta \\to (1 - \\varepsilon)\\beta\\), with \\(\\varepsilon(D) = \\dfrac{D}{D + \\mathrm{IC}_{50}}\\).\nThe resistant mutant\n\npays a fitness cost \\(\\kappa\\): \\(\\beta_M = (1 - \\kappa)\\beta\\),\nneeds a \\(\\rho\\)-fold higher dose: \\(\\varepsilon_M(D) = \\dfrac{D}{D + \\rho\\,\\mathrm{IC}_{50}}\\),\narises with probability \\(u\\) per infection.\n\n\n\nBefore treatment, mutants are already present at mutation–selection balance. That is standing variation, as in the Day 1 exercise."
+    "text": "Drug and resistance\n\n\nWhat the drug does. Many antivirals (e.g. HIV reverse-transcriptase inhibitors) stop new cells from being infected. Cells that are already infected keep producing virus until they die.\nIn the model: \\(\\beta \\to (1 - \\varepsilon)\\beta\\), where \\(\\varepsilon(D) = \\dfrac{D}{D + \\mathrm{IC}_{50}}\\) is the fraction of infections blocked at dose \\(D\\).\nThe resistant mutant\n\npays a fitness cost \\(\\kappa\\): \\(\\beta_M = (1 - \\kappa)\\beta\\),\nneeds a \\(\\rho\\)-fold higher dose: \\(\\varepsilon_M(D) = \\dfrac{D}{D + \\rho\\,\\mathrm{IC}_{50}}\\),\narises with probability \\(u\\) per infection."
   },
   {
     "objectID": "slides/L3-pathogen-evolution.html#how-many-mutants-before-treatment",
     "href": "slides/L3-pathogen-evolution.html#how-many-mutants-before-treatment",
     "title": "Pathogen evolution, between and within hosts",
     "section": "How many mutants before treatment?",
-    "text": "How many mutants before treatment?\nAt the chronic equilibrium, the wild type exactly replaces itself. The mutant, with cost \\(\\kappa\\), replaces only a fraction \\(1 - \\kappa\\) of itself, and is resupplied by mutation:\n\\[\n\\frac{dI_M}{dt} = \\underbrace{u\\,\\delta I_W}_{\\text{new mutants}} + \\underbrace{(1-\\kappa)\\,\\delta I_M}_{\\text{own replication}} - \\underbrace{\\delta I_M}_{\\text{death}} = 0\n\\]\n\n\\[\n\\boxed{\\frac{I_M}{I_W} = \\frac{u}{\\kappa}}\n\\qquad \\text{mutation–selection balance}\n\\]\n\n\nHere: \\(u/\\kappa = 3\\times10^{-5}/0.2 = 1.5\\times10^{-4}\\). In the simulation, 1.5^{-4}.\nWith about \\(10^4\\) infected cells per mL, that is roughly one resistant infected cell per mL before treatment even starts."
+    "text": "How many mutants before treatment?\nResistant mutants are already present before treatment starts: standing variation, as in the Day 1 exercise.\nAt the chronic equilibrium, the wild type exactly replaces itself. The mutant, with cost \\(\\kappa\\), replaces only a fraction \\(1 - \\kappa\\) of itself, and is resupplied by mutation:\n\\[\n\\frac{dI_M}{dt} = \\underbrace{u\\,\\delta I_W}_{\\text{new mutants}} + \\underbrace{(1-\\kappa)\\,\\delta I_M}_{\\text{own replication}} - \\underbrace{\\delta I_M}_{\\text{death}} = 0\n\\]\n\n\\[\n\\boxed{\\frac{I_M}{I_W} = \\frac{u}{\\kappa}}\n\\qquad \\text{mutation–selection balance}\n\\]\n\n\nHere: \\(u/\\kappa = 3\\times10^{-5}/0.2 = 1.5\\times10^{-4}\\). In the simulation, 1.5^{-4}.\nWith about \\(10^4\\) infected cells per mL, that is roughly one resistant infected cell per mL before treatment even starts."
   },
   {
     "objectID": "slides/L3-pathogen-evolution.html#three-doses-that-matter",
@@ -411,6 +432,13 @@
     "title": "Pathogen evolution, between and within hosts",
     "section": "Deriving the thresholds",
     "text": "Deriving the thresholds\n\\(D_W\\), the wild type cannot persist: set \\(R_W(D) = 1\\):\n\\[\n\\frac{R_0\\,\\mathrm{IC}_{50}}{D + \\mathrm{IC}_{50}} = 1\n\\;\\Rightarrow\\; D + \\mathrm{IC}_{50} = R_0\\,\\mathrm{IC}_{50}\n\\;\\Rightarrow\\; D_W = (R_0 - 1)\\,\\mathrm{IC}_{50}\n\\]\n\\(D_M\\) is the same calculation with \\((1-\\kappa)R_0\\) and \\(\\rho\\,\\mathrm{IC}_{50}\\).\n\n\\(D_x\\), resistance is favoured: set \\(R_W(D) = R_M(D)\\) and cancel \\(R_0\\) (write \\(\\mathrm{IC}_{50} = 1\\)):\n\\[\n\\frac{1}{D + 1} = \\frac{(1-\\kappa)\\rho}{D + \\rho}\n\\;\\Rightarrow\\; D + \\rho = (1-\\kappa)\\rho\\,(D + 1)\n\\;\\Rightarrow\\; D_x = \\frac{\\rho\\kappa}{\\rho(1-\\kappa) - 1}\n\\]\n\n\n\n\\(D_x\\) is small when the cost \\(\\kappa\\) is small: cheap resistance is favoured by almost any dose.\n\\(D_x\\) exists only if \\(\\rho(1-\\kappa) &gt; 1\\), i.e. resistance must outweigh its cost."
+  },
+  {
+    "objectID": "slides/L3-pathogen-evolution.html#four-dose-zones",
+    "href": "slides/L3-pathogen-evolution.html#four-dose-zones",
+    "title": "Pathogen evolution, between and within hosts",
+    "section": "Four dose zones",
+    "text": "Four dose zones\n\n\nLow dose: the drug barely matters, and the cheaper wild type wins.\nBetween \\(D_x\\) and \\(D_W\\): both could grow alone, but the resistant strain has the larger \\(R\\), so it wins the competition (Part 1 logic).\nAbove \\(D_M\\): neither strain can replace itself, and the infection is cleared."
   },
   {
     "objectID": "slides/L3-pathogen-evolution.html#the-selection-window-is-only-part-of-the-story",

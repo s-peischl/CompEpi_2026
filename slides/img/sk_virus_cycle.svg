@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -30 900 390" font-family="Lato, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <g id="vir">
+      <circle r="9" fill="#D55E00"/>
+      <g stroke="#D55E00" stroke-width="2.5">
+        <line x1="0" y1="-9" x2="0" y2="-14"/><line x1="0" y1="9" x2="0" y2="14"/>
+        <line x1="-9" y1="0" x2="-14" y2="0"/><line x1="9" y1="0" x2="14" y2="0"/>
+        <line x1="6.4" y1="6.4" x2="10" y2="10"/><line x1="-6.4" y1="-6.4" x2="-10" y2="-10"/>
+        <line x1="6.4" y1="-6.4" x2="10" y2="-10"/><line x1="-6.4" y1="6.4" x2="-10" y2="10"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- 1: target cell -->
+  <circle cx="130" cy="170" r="75" fill="#e6e6e6" stroke="#999" stroke-width="4"/>
+  <circle cx="130" cy="170" r="22" fill="#bbb"/>
+  <g stroke="#555" stroke-width="4" stroke-linecap="round">
+    <path d="M190,125 l14,-10 m-14,10 l4,-16" fill="none"/>
+    <path d="M72,122 l-14,-10 m14,10 l-4,-16" fill="none"/>
+    <path d="M205,185 l17,0 m-17,0 l12,-10" fill="none"/>
+  </g>
+  <use href="#vir" x="235" y="85"/>
+  <path d="M225,95 Q215,108 207,113" fill="none" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="130" y="280" text-anchor="middle" font-size="28" font-weight="bold" fill="#333">target cell T</text>
+  <text x="130" y="308" text-anchor="middle" font-size="22" fill="#555">carries the receptor</text>
+  <text x="130" y="332" text-anchor="middle" font-size="22" fill="#555">the virus enters by</text>
+
+  <!-- arrow 1 -> 2 -->
+  <line x1="245" y1="170" x2="335" y2="170" stroke="#444" stroke-width="3.5" marker-end="url(#a)"/>
+  <text x="290" y="155" text-anchor="middle" font-size="26" font-style="italic" fill="#333">β T V</text>
+  <text x="290" y="200" text-anchor="middle" font-size="21" fill="#555">infection</text>
+
+  <!-- 2: infected cell -->
+  <circle cx="430" cy="170" r="80" fill="#fbe3b3" stroke="#E69F00" stroke-width="4"/>
+  <circle cx="430" cy="170" r="22" fill="#e9b65a"/>
+  <g transform="scale(0.6)">
+    <use href="#vir" x="650" y="235"/><use href="#vir" x="790" y="235"/><use href="#vir" x="660" y="335"/>
+    <use href="#vir" x="780" y="340"/><use href="#vir" x="720" y="210"/><use href="#vir" x="720" y="370"/>
+  </g>
+  <text x="430" y="280" text-anchor="middle" font-size="28" font-weight="bold" fill="#333">infected cell I</text>
+  <text x="430" y="308" text-anchor="middle" font-size="22" fill="#555">makes p virions per day</text>
+  <text x="430" y="332" text-anchor="middle" font-size="22" fill="#555">dies at rate δ</text>
+
+  <!-- arrow 2 -> 3 -->
+  <line x1="520" y1="170" x2="600" y2="170" stroke="#444" stroke-width="3.5" marker-end="url(#a)"/>
+  <text x="560" y="155" text-anchor="middle" font-size="26" font-style="italic" fill="#333">p I</text>
+  <text x="560" y="200" text-anchor="middle" font-size="21" fill="#555">release</text>
+
+  <!-- 3: free virions -->
+  <use href="#vir" x="650" y="120"/><use href="#vir" x="700" y="175"/><use href="#vir" x="655" y="225"/>
+  <use href="#vir" x="745" y="110"/><use href="#vir" x="760" y="220"/>
+  <g stroke="#333" stroke-width="3.5"><line x1="733" y1="98" x2="757" y2="122"/><line x1="757" y1="98" x2="733" y2="122"/>
+  <line x1="748" y1="208" x2="772" y2="232"/><line x1="772" y1="208" x2="748" y2="232"/></g>
+  <text x="705" y="280" text-anchor="middle" font-size="28" font-weight="bold" fill="#333">free virus V</text>
+  <text x="705" y="308" text-anchor="middle" font-size="22" fill="#555">cleared at rate c (×)</text>
+  <text x="705" y="332" text-anchor="middle" font-size="22" fill="#555">or infects a new cell</text>
+
+  <!-- loop back -->
+  <path d="M700,95 C690,15 290,15 252,62" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#a)"/>
+  <text x="470" y="-8" text-anchor="middle" font-size="22" fill="#555">new round of infection</text>
+
+  <!-- supply -->
+  <line x1="-55" y1="170" x2="50" y2="170" stroke="#444" stroke-width="3.5" marker-end="url(#a)"/>
+  <text x="-5" y="155" text-anchor="middle" font-size="26" font-style="italic" fill="#333">λ</text>
+  <text x="-5" y="200" text-anchor="middle" font-size="21" fill="#555">new cells</text>
+</svg>

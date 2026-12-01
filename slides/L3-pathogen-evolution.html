@@ -191,8 +191,12 @@ Stephan Peischl
 <p>Examples: SARS-CoV-2 variants replacing each other; seasonal influenza lineages; myxoma virus in Australian rabbits.</p>
 </div>
 </section>
-<section id="two-strains-one-pool-of-susceptibles" class="slide level2">
+<section id="two-strains-one-pool-of-susceptibles" class="slide level2 smaller">
 <h2>Two strains, one pool of susceptibles</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><img data-src="img/sk_two_strain.svg" style="width:100.0%"></p>
+</div><div class="column" style="width:52%;">
 <p><span class="math display">\[
 \begin{aligned}
 \frac{dS}{dt}   &amp;= \mu - (\beta_1 I_1 + \beta_2 I_2) S - \mu S \\[4pt]
@@ -200,8 +204,8 @@ Stephan Peischl
 \frac{dR}{dt}   &amp;= \gamma_1 I_1 + \gamma_2 I_2 - \mu R
 \end{aligned}
 \]</span></p>
-<div class="fragment">
 <p>Each strain alone: <span class="math inline">\(R_0^{(i)} = \dfrac{\beta_i}{\gamma_i + \mu}\)</span>, with endemic equilibrium <span class="math inline">\(S^* = 1/R_0^{(i)}\)</span>.</p>
+</div></div>
 <aside class="notes">
 <p>This is the SIR with demography from Lecture 1, just with two I compartments. Ask: why do we need births for this question? (Without births there is no endemic resident to invade.)</p>
 <style type="text/css">
@@ -215,7 +219,6 @@ Stephan Peischl
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</div>
 </section>
 <section id="invasion-analysis" class="slide level2">
 <h2>Invasion analysis</h2>
@@ -277,21 +280,22 @@ S^* = \frac{\gamma_1 + \mu}{\beta_1} = \frac{1}{R_0^{(1)}}
 </section>
 <section id="why-only-one-strain-survives" class="slide level2 smaller">
 <h2>Why only one strain survives</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
 <p>Each strain alone would push susceptibles down to its own level:</p>
 <p><span class="math display">\[
 S^*_1 = 1/R_0^{(1)}, \qquad S^*_2 = 1/R_0^{(2)}
 \]</span></p>
-<div class="fragment">
 <ul>
 <li>Strain <span class="math inline">\(i\)</span> grows only if <span class="math inline">\(S &gt; S^*_i\)</span>.</li>
 <li>The strain with the larger <span class="math inline">\(R_0\)</span> pushes <span class="math inline">\(S\)</span> <em>below</em> the level the other strain needs.</li>
 <li>So the other strain declines. Both can only coexist if <span class="math inline">\(S^*_1 = S^*_2\)</span> exactly.</li>
 </ul>
-</div>
-<div class="fragment">
+</div><div class="column" style="width:45%;">
+<p><img data-src="img/sk_exclusion.svg" style="width:100.0%"></p>
+</div></div>
 <p>This is <strong>competitive exclusion</strong>, the same logic as resource competition in ecology. The strain that tolerates the lowest resource level wins. Here the resource is susceptible hosts.</p>
 <p>Coexistence needs something more: partial cross-immunity, different host groups, or space. That is good project material.</p>
-</div>
 </section>
 <section id="lower-transmission-but-it-still-wins" class="slide level2">
 <h2>Lower transmission, but it still wins</h2>
@@ -324,6 +328,8 @@ S^*_1 = 1/R_0^{(1)}, \qquad S^*_2 = 1/R_0^{(2)}
 </section>
 <section id="so-why-dont-pathogens-maximise-r_0-without-limit" class="slide level2 smaller">
 <h2>So why don’t pathogens maximise <span class="math inline">\(R_0\)</span> without limit?</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
 <p>Pathogens that replicate faster</p>
 <ul>
 <li>transmit better: <span class="math inline">\(\beta\)</span> goes up, <strong>but</strong></li>
@@ -332,9 +338,11 @@ S^*_1 = 1/R_0^{(1)}, \qquad S^*_2 = 1/R_0^{(2)}
 <p><span class="math display">\[
 R_0(\alpha) = \frac{\beta(\alpha)}{\gamma + \mu + \alpha}
 \]</span></p>
-<div class="fragment">
+</div><div class="column" style="width:55%;">
+<p><img data-src="img/sk_virulence.svg" style="width:100.0%"></p>
+<p><span class="math inline">\(R_0\)</span> = transmission rate × duration. Both ends lose.</p>
+</div></div>
 <p>This is the <strong>transmission–virulence trade-off</strong> (Anderson &amp; May 1982; Alizon et al.&nbsp;2009).</p>
-</div>
 </section>
 <section id="a-simple-trade-off-gives-intermediate-virulence" class="slide level2">
 <h2>A simple trade-off gives intermediate virulence</h2>
@@ -459,6 +467,75 @@ P(\text{variant establishes}) \approx 1 - \exp\!\left(-\int u N \beta S I \;\max
 <h1>Part 2 · Within a host</h1>
 
 </section>
+<section id="what-is-a-target-cell" class="slide level2 smaller">
+<h2>What is a target cell?</h2>
+<p>A virus cannot copy itself. It has to get <strong>inside a host cell</strong> and use that cell’s machinery. A <strong>target cell</strong> is a cell the virus <em>can</em> infect: it carries the receptor the virus uses to enter.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Virus</th>
+<th>Target cells</th>
+<th>Receptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HIV</td>
+<td>CD4⁺ T helper cells (immune system)</td>
+<td>CD4 + CCR5 or CXCR4</td>
+</tr>
+<tr class="even">
+<td>Influenza A</td>
+<td>epithelial cells lining the airways</td>
+<td>sialic acid</td>
+</tr>
+<tr class="odd">
+<td>SARS-CoV-2</td>
+<td>airway and lung epithelial cells</td>
+<td>ACE2</td>
+</tr>
+<tr class="even">
+<td>Hepatitis B, C</td>
+<td>liver cells (hepatocytes)</td>
+<td>NTCP; CD81 and others</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p>The body keeps making new target cells, and they die naturally. Infection turns them into <strong>virus factories</strong> that die sooner.</p>
+<aside class="notes">
+<p>Point: the virus is not a free-living replicator like a bacterium. Its growth is limited by the supply of cells it can infect, just as an epidemic is limited by the supply of susceptibles. HIV kills the very cells it needs (CD4 counts fall), which is why “target-cell limitation” is a natural first model. For bacteria or tumours the analogous resource is nutrients or space.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</section>
+<section id="one-round-of-infection-inside-the-host" class="slide level2">
+<h2>One round of infection inside the host</h2>
+
+<img data-src="img/sk_virus_cycle.svg" style="width:100.0%" class="r-stretch"><p>The virus <em>uses up</em> target cells as it spreads. Like susceptibles in an epidemic, target cells can run out: <strong>target-cell limitation</strong>.</p>
+<aside class="notes">
+<p>Walk through the cycle once, pointing at each rate: lambda (supply), beta (infection), p (production), delta (death of infected cells), c (clearance of free virus). HIV numbers: infected cells live about 1 day, free virus about 1 hour (c ~ 23/day), each infected cell releases thousands of virions. The immune response is ignored here; adding it is a project.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="the-same-structure-one-level-down" class="slide level2">
 <h2>The same structure, one level down</h2>
 <table class="caption-top">
@@ -498,20 +575,30 @@ P(\text{variant establishes}) \approx 1 - \exp\!\left(-\int u N \beta S I \;\max
 </section>
 <section id="the-target-cell-model" class="slide level2">
 <h2>The target-cell model</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p><img data-src="img/sk_target_cell_model.svg" style="width:100.0%"></p>
+</div><div class="column" style="width:44%;">
 <p><span class="math display">\[
-\frac{dT}{dt} = \lambda - dT - \beta T V, \qquad
-\frac{dI}{dt} = \beta T V - \delta I, \qquad
-\frac{dV}{dt} = p I - c V
+\begin{aligned}
+\frac{dT}{dt} &amp;= \underbrace{\lambda}_{\text{supply}} - \underbrace{dT}_{\text{death}} - \underbrace{\beta T V}_{\text{infection}} \\[4pt]
+\frac{dI}{dt} &amp;= \beta T V - \underbrace{\delta I}_{\text{death}} \\[4pt]
+\frac{dV}{dt} &amp;= \underbrace{p I}_{\text{release}} - \underbrace{c V}_{\text{clearance}}
+\end{aligned}
 \]</span></p>
-<div class="fragment">
-<p>Within-host basic reproduction number:</p>
-<p><span class="math display">\[
+<p>Without virus: <span class="math inline">\(T_0 = \lambda/d\)</span>.</p>
+</div></div>
+</section>
+<section id="within-host-r_0" class="slide level2">
+<h2>Within-host <span class="math inline">\(R_0\)</span></h2>
+<p>Follow <strong>one infected cell</strong> in a fresh host:</p>
+
+<img data-src="img/sk_r0_chain.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"><p><span class="math display">\[
 R_0 = \underbrace{\frac{\lambda}{d}}_{\text{target cells}}\;\cdot\;
 \underbrace{\beta}_{\text{infection}}\;\cdot\;
 \underbrace{\frac{p}{\delta}}_{\text{virions per cell}}\;\cdot\;
 \underbrace{\frac{1}{c}}_{\text{virion lifetime}}
 \]</span></p>
-<p>The chronic infection settles at <span class="math inline">\(T^* = T_0/R_0\)</span>, just as <span class="math inline">\(S^* = 1/R_0\)</span> in SIR.</p>
 <aside class="notes">
 <p>Perelson 2002 Nat Rev Immunol; Nowak &amp; May 2000 “Virus Dynamics”. Read R0 as a chain: one infected cell makes p/delta virions, each lives 1/c and infects at rate beta*T0.</p>
 <style type="text/css">
@@ -525,7 +612,6 @@ R_0 = \underbrace{\frac{\lambda}{d}}_{\text{target cells}}\;\cdot\;
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</div>
 </section>
 <section id="within-host-r_0-step-by-step" class="slide level2 smaller">
 <h2>Within-host <span class="math inline">\(R_0\)</span>, step by step</h2>
@@ -567,23 +653,33 @@ T^* = \frac{\delta c}{\beta p} = \frac{T_0}{R_0}
 <p><strong>Keep this in mind:</strong> when treatment starts, target cells are <em>depleted</em>. That will matter in a few slides.</p>
 </div>
 </section>
-<section id="drug-and-resistance" class="slide level2">
+<section id="drug-and-resistance" class="slide level2 smaller">
 <h2>Drug and resistance</h2>
-<ul>
-<li>The drug blocks infection: <span class="math inline">\(\beta \to (1 - \varepsilon)\beta\)</span>, with <span class="math inline">\(\varepsilon(D) = \dfrac{D}{D + \mathrm{IC}_{50}}\)</span>.</li>
-<li>The resistant mutant
+<div class="columns">
+<div class="column" style="width:52%;">
+<p><strong>What the drug does.</strong> Many antivirals (e.g.&nbsp;HIV reverse-transcriptase inhibitors) stop <em>new</em> cells from being infected. Cells that are already infected keep producing virus until they die.</p>
+<p>In the model: <span class="math inline">\(\beta \to (1 - \varepsilon)\beta\)</span>, where <span class="math inline">\(\varepsilon(D) = \dfrac{D}{D + \mathrm{IC}_{50}}\)</span> is the fraction of infections blocked at dose <span class="math inline">\(D\)</span>.</p>
+<p><strong>The resistant mutant</strong></p>
 <ul>
 <li>pays a fitness <strong>cost</strong> <span class="math inline">\(\kappa\)</span>: <span class="math inline">\(\beta_M = (1 - \kappa)\beta\)</span>,</li>
 <li>needs a <strong><span class="math inline">\(\rho\)</span>-fold</strong> higher dose: <span class="math inline">\(\varepsilon_M(D) = \dfrac{D}{D + \rho\,\mathrm{IC}_{50}}\)</span>,</li>
 <li>arises with probability <span class="math inline">\(u\)</span> per infection.</li>
-</ul></li>
 </ul>
-<div class="fragment">
-<p>Before treatment, mutants are already present at <strong>mutation–selection balance</strong>. That is standing variation, as in the Day 1 exercise.</p>
+</div><div class="column" style="width:48%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="L3-pathogen-evolution_files/figure-revealjs/dose-response-1.png" width="576"></p>
+</figure>
 </div>
+</div>
+</div>
+</div></div>
 </section>
 <section id="how-many-mutants-before-treatment" class="slide level2 smaller">
 <h2>How many mutants before treatment?</h2>
+<p>Resistant mutants are already present <strong>before</strong> treatment starts: standing variation, as in the Day 1 exercise.</p>
 <p>At the chronic equilibrium, the wild type exactly replaces itself. The mutant, with cost <span class="math inline">\(\kappa\)</span>, replaces only a fraction <span class="math inline">\(1 - \kappa\)</span> of itself, and is resupplied by mutation:</p>
 <p><span class="math display">\[
 \frac{dI_M}{dt} = \underbrace{u\,\delta I_W}_{\text{new mutants}} + \underbrace{(1-\kappa)\,\delta I_M}_{\text{own replication}} - \underbrace{\delta I_M}_{\text{death}} = 0
@@ -669,6 +765,15 @@ R_M(D) = \frac{(1-\kappa)R_0\,\rho\,\mathrm{IC}_{50}}{D + \rho\,\mathrm{IC}_{50}
 <li><span class="math inline">\(D_x\)</span> exists only if <span class="math inline">\(\rho(1-\kappa) &gt; 1\)</span>, i.e.&nbsp;resistance must outweigh its cost.</li>
 </ul>
 </div>
+</section>
+<section id="four-dose-zones" class="slide level2">
+<h2>Four dose zones</h2>
+
+<img data-src="img/sk_dose_zones.svg" style="width:100.0%" class="r-stretch"><ul>
+<li><strong>Low dose:</strong> the drug barely matters, and the cheaper wild type wins.</li>
+<li><strong>Between <span class="math inline">\(D_x\)</span> and <span class="math inline">\(D_W\)</span>:</strong> both could grow alone, but the resistant strain has the larger <span class="math inline">\(R\)</span>, so it wins the competition (Part 1 logic).</li>
+<li><strong>Above <span class="math inline">\(D_M\)</span>:</strong> neither strain can replace itself, and the infection is cleared.</li>
+</ul>
 </section>
 <section id="the-selection-window-is-only-part-of-the-story" class="slide level2">
 <h2>The selection window is only part of the story</h2>

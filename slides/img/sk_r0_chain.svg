@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 980 350" font-family="Lato, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#777"/>
+    </marker>
+    <g id="v"><circle r="8" fill="#D55E00"/></g>
+    <g id="ic"><circle r="17" fill="#fbe3b3" stroke="#E69F00" stroke-width="3"/></g>
+  </defs>
+  <!-- the one infected cell -->
+  <circle cx="90" cy="165" r="48" fill="#fbe3b3" stroke="#E69F00" stroke-width="4"/>
+  <text x="90" y="172" text-anchor="middle" font-size="24" font-weight="bold">1 cell</text>
+
+  <!-- virions -->
+  <g stroke="#777" stroke-width="2" marker-end="url(#a)">
+    <line x1="140" y1="150" x2="318" y2="45"/><line x1="140" y1="158" x2="318" y2="105"/>
+    <line x1="140" y1="166" x2="318" y2="165"/><line x1="140" y1="174" x2="318" y2="225"/>
+    <line x1="140" y1="182" x2="318" y2="285"/>
+  </g>
+  <use href="#v" x="330" y="45"/><use href="#v" x="330" y="105"/><use href="#v" x="330" y="165"/>
+  <use href="#v" x="330" y="225"/><use href="#v" x="330" y="285"/>
+
+  <!-- fates of virions -->
+  <g stroke="#333" stroke-width="3">
+    <line x1="380" y1="35" x2="398" y2="53"/><line x1="398" y1="35" x2="380" y2="53"/>
+    <line x1="380" y1="155" x2="398" y2="173"/><line x1="398" y1="155" x2="380" y2="173"/>
+    <line x1="380" y1="275" x2="398" y2="293"/><line x1="398" y1="275" x2="380" y2="293"/>
+  </g>
+  <g stroke="#777" stroke-width="2" marker-end="url(#a)">
+    <line x1="342" y1="45" x2="372" y2="45"/><line x1="342" y1="165" x2="372" y2="165"/><line x1="342" y1="285" x2="372" y2="285"/>
+    <line x1="342" y1="105" x2="420" y2="105"/><line x1="342" y1="225" x2="420" y2="225"/>
+  </g>
+  <use href="#ic" x="440" y="105"/><use href="#ic" x="440" y="225"/>
+
+  <!-- labels -->
+  <text x="200" y="328" text-anchor="middle" font-size="24" fill="#333">lives 1/δ days, makes p per day</text>
+  <text x="389" y="20" text-anchor="middle" font-size="22" fill="#555">most are cleared</text>
+
+  <text x="520" y="80" font-size="26" fill="#333"><tspan font-weight="bold">p/δ</tspan> virions per infected cell</text>
+  <text x="520" y="130" font-size="26" fill="#333">× <tspan font-weight="bold">β T₀ / c</tspan> new infected cells</text>
+  <text x="545" y="158" font-size="26" fill="#333">per virion</text>
+  <line x1="520" y1="180" x2="880" y2="180" stroke="#333" stroke-width="2"/>
+  <text x="520" y="220" font-size="28" fill="#333">= <tspan font-weight="bold">R₀</tspan> new infected cells</text>
+  <text x="545" y="250" font-size="26" fill="#333">per infected cell</text>
+</svg>

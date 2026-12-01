@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" font-family="Lato, 'Helvetica Neue', Arial, sans-serif">
+  <!-- log dose axis 0.1 .. 1000 over x = 40..960 ; Dx=0.29 -> 146, DW=7.7 -> 474, DM=59.6 -> 682 -->
+  <rect x="40"  y="40" width="106" height="70" fill="#d6ecf8"/>
+  <rect x="146" y="40" width="328" height="70" fill="#f6d2bf"/>
+  <rect x="474" y="40" width="208" height="70" fill="#eeb592"/>
+  <rect x="682" y="40" width="278" height="70" fill="#e6e6e6"/>
+  <text x="93"  y="70" text-anchor="middle" font-size="21">wild type</text>
+  <text x="93"  y="92" text-anchor="middle" font-size="21">wins</text>
+  <text x="310" y="70" text-anchor="middle" font-size="21">resistant wins</text>
+  <text x="310" y="92" text-anchor="middle" font-size="20" fill="#555">(wild type could persist alone)</text>
+  <text x="578" y="70" text-anchor="middle" font-size="21">only resistant</text>
+  <text x="578" y="92" text-anchor="middle" font-size="21">can persist</text>
+  <text x="821" y="70" text-anchor="middle" font-size="21">nothing persists:</text>
+  <text x="821" y="92" text-anchor="middle" font-size="21">infection cleared</text>
+  <!-- axis -->
+  <line x1="40" y1="110" x2="968" y2="110" stroke="#333" stroke-width="2.5"/>
+  <path d="M968,104 L980,110 L968,116 z" fill="#333"/>
+  <g stroke="#333" stroke-width="3">
+    <line x1="146" y1="30" x2="146" y2="122"/><line x1="474" y1="30" x2="474" y2="122"/><line x1="682" y1="30" x2="682" y2="122"/>
+  </g>
+  <text x="146" y="22" text-anchor="middle" font-size="26" font-style="italic">D<tspan baseline-shift="sub" font-size="20">x</tspan></text>
+  <text x="474" y="22" text-anchor="middle" font-size="26" font-style="italic">D<tspan baseline-shift="sub" font-size="20">W</tspan></text>
+  <text x="682" y="22" text-anchor="middle" font-size="26" font-style="italic">D<tspan baseline-shift="sub" font-size="20">M</tspan></text>
+  <text x="980" y="140" text-anchor="end" font-size="21" fill="#555">drug dose (log scale) →</text>
+  <!-- classical window brace -->
+  <path d="M474,160 L474,170 L682,170 L682,160" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+  <text x="578" y="195" text-anchor="middle" font-size="21" fill="#D55E00">classical "mutant selection window"</text>
+  <path d="M146,160 L146,170 L682,170" fill="none" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="146" y="232" text-anchor="start" font-size="21" fill="#D55E00">but with competition, selection starts here</text>
+</svg>

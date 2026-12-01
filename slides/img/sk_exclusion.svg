@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 370" font-family="Lato, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <text x="95" y="24" text-anchor="middle" font-size="22" fill="#333">susceptibles S</text>
+  <!-- tank -->
+  <rect x="50" y="40" width="90" height="310" fill="none" stroke="#555" stroke-width="3"/>
+  <rect x="52" y="250" width="86" height="98" fill="#bbb"/>
+  <!-- levels -->
+  <line x1="40" y1="160" x2="300" y2="160" stroke="#777" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="160" y="150" font-size="22" fill="#555">resident needs S &gt; 1/R₀⁽¹⁾</text>
+  <line x1="40" y1="250" x2="300" y2="250" stroke="#E69F00" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="160" y="240" font-size="22" fill="#B07800">mutant needs S &gt; 1/R₀⁽²⁾</text>
+  <!-- arrow -->
+  <line x1="95" y1="70" x2="95" y2="240" stroke="#444" stroke-width="3" marker-end="url(#a)"/>
+  <text x="160" y="298" font-size="21" fill="#333">The mutant pulls S down to its own</text>
+  <text x="160" y="325" font-size="21" fill="#333">level. That is below what the</text>
+  <text x="160" y="352" font-size="21" fill="#333">resident needs, so the resident dies out.</text>
+</svg>
