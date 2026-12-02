@@ -418,15 +418,19 @@ R_0(\alpha) = \frac{\beta(\alpha)}{\gamma + \mu + \alpha}
       }</style></aside>
 </div>
 </section>
-<section id="a-variant-arising-during-one-epidemic" class="slide level2">
+<section id="a-variant-arising-during-one-epidemic" class="slide level2 smaller">
 <h2>A variant arising during <em>one</em> epidemic</h2>
 <p>There is no endemic equilibrium now. Mutants arise at rate <span class="math inline">\(u \times\)</span> (new infections) and must survive the branching phase from Day 1:</p>
 <p><span class="math display">\[
-P(\text{variant establishes}) \approx 1 - \exp\!\left(-\int u N \beta S I \;\max\!\Big[0,\; 1 - \tfrac{1}{R_0^{(m)} S(t)}\Big]\, dt\right)
+P(\text{variant establishes}) \approx 1 - \exp\!\Big(-\int \underbrace{u N \beta S I}_{\text{mutants made}} \;\cdot\; \underbrace{p_{\text{est}}(t)}_{\text{survive}}\; dt\Big)
+\]</span></p>
+<p>with the Day 1 establishment probability, evaluated at the current <span class="math inline">\(S\)</span>:</p>
+<p><span class="math display">\[
+p_{\text{est}}(t) = \max\!\Big[0,\; 1 - \frac{1}{R_0^{(m)} S(t)}\Big]
 \]</span></p>
 <div class="fragment">
 <ul>
-<li>The establishment term needs <span class="math inline">\(R_0^{(m)} S(t) &gt; 1\)</span>, so a variant must arise <strong>early</strong>, before <span class="math inline">\(S\)</span> has dropped.</li>
+<li><span class="math inline">\(p_{\text{est}} &gt; 0\)</span> needs <span class="math inline">\(R_0^{(m)} S(t) &gt; 1\)</span>, so a variant must arise <strong>early</strong>, before <span class="math inline">\(S\)</span> has dropped.</li>
 <li>Many infections help (more chances), but they also use up <span class="math inline">\(S\)</span>.</li>
 </ul>
 <aside class="notes">
@@ -536,6 +540,187 @@ P(\text{variant establishes}) \approx 1 - \exp\!\left(-\int u N \beta S I \;\max
           display:block!important;
       }</style></aside>
 </section>
+<section id="the-target-cell-model" class="slide level2">
+<h2>The target-cell model</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p><img data-src="img/sk_target_cell_model.svg" style="width:100.0%"></p>
+</div><div class="column" style="width:44%;">
+<p><span class="math display">\[
+\begin{aligned}
+\frac{dT}{dt} &amp;= \underbrace{\lambda}_{\text{supply}} - \underbrace{dT}_{\text{death}} - \underbrace{\beta T V}_{\text{infection}} \\[4pt]
+\frac{dI}{dt} &amp;= \beta T V - \underbrace{\delta I}_{\text{death}} \\[4pt]
+\frac{dV}{dt} &amp;= \underbrace{p I}_{\text{release}} - \underbrace{c V}_{\text{clearance}}
+\end{aligned}
+\]</span></p>
+<p>Without virus: <span class="math inline">\(T_0 = \lambda/d\)</span>.</p>
+</div></div>
+</section>
+<section id="within-host-r_0" class="slide level2 smaller">
+<h2>Within-host <span class="math inline">\(R_0\)</span></h2>
+<p>Follow <strong>one infected cell</strong> in a fresh host:</p>
+
+<img data-src="img/sk_r0_chain.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%"><p><span class="math display">\[
+R_0 = \underbrace{\frac{\lambda}{d}}_{\text{target cells}}\;\cdot\;
+\underbrace{\beta}_{\text{infection}}\;\cdot\;
+\underbrace{\frac{p}{\delta}}_{\text{virions per cell}}\;\cdot\;
+\underbrace{\frac{1}{c}}_{\text{virion lifetime}}
+\]</span></p>
+<p>The chronic infection settles at <span class="math inline">\(T^* = T_0/R_0\)</span>, like <span class="math inline">\(S^* = 1/R_0\)</span> in SIR. With HIV-like values <span class="math inline">\(R_0 \approx 9\)</span>, so only about 11% of target cells are left when treatment starts.</p>
+<aside class="notes">
+<p>Perelson 2002 Nat Rev Immunol; Nowak &amp; May 2000 “Virus Dynamics”. Read R0 as a chain: one infected cell makes p/delta virions, each lives 1/c and infects at rate beta*T0.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="drug-and-resistance" class="slide level2 smaller">
+<h2>Drug and resistance</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p><strong>What the drug does.</strong> Many antivirals stop <em>new</em> cells from being infected. Cells already infected keep producing virus until they die.</p>
+<p>In the model: <span class="math inline">\(\beta \to (1 - \varepsilon)\beta\)</span>, where <span class="math inline">\(\varepsilon(D) = \dfrac{D}{D + \mathrm{IC}_{50}}\)</span> is the fraction of infections blocked at dose <span class="math inline">\(D\)</span>.</p>
+<p><strong>The resistant mutant</strong></p>
+<ul>
+<li>pays a fitness <strong>cost</strong> <span class="math inline">\(\kappa\)</span>: <span class="math inline">\(\beta_M = (1 - \kappa)\beta\)</span>,</li>
+<li>needs a <strong><span class="math inline">\(\rho\)</span>-fold</strong> higher dose: <span class="math inline">\(\varepsilon_M(D) = \dfrac{D}{D + \rho\,\mathrm{IC}_{50}}\)</span>,</li>
+<li>arises with probability <span class="math inline">\(u\)</span> per infection, so it is present <em>before</em> treatment at <span class="math inline">\(I_M/I_W \approx u/\kappa\)</span> (mutation–selection balance).</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="L3-pathogen-evolution_files/figure-revealjs/dose-response-1.png" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="four-dose-zones" class="slide level2 smaller">
+<h2>Four dose zones</h2>
+
+<img data-src="img/sk_dose_zones.svg" style="width:100.0%" class="r-stretch"><p><span class="math display">\[
+D_x = \frac{\rho\kappa\;\mathrm{IC}_{50}}{\rho(1-\kappa)-1}, \quad
+D_W = (R_0 - 1)\,\mathrm{IC}_{50}, \quad
+D_M = \rho\big((1-\kappa)R_0 - 1\big)\mathrm{IC}_{50}
+\]</span></p>
+<p>Between <span class="math inline">\(D_x\)</span> and <span class="math inline">\(D_W\)</span> both strains could grow alone, but the resistant one has the larger <span class="math inline">\(R\)</span> and wins: Part 1 logic. Derivations are in the extra slides.</p>
+</section>
+<section id="treatment-inside-the-window-20-ic50" class="slide level2">
+<h2>Treatment inside the window: 20 × IC<sub>50</sub></h2>
+
+<img data-src="L3-pathogen-evolution_files/figure-revealjs/timecourse-1.png" width="1056" class="r-stretch"><p>Both strains crash first, because target cells start depleted at <span class="math inline">\(T^* = T_0/R_0\)</span>. The resistant strain then rebounds as target cells recover, over months.</p>
+</section>
+<section id="where-the-deterministic-model-lies" class="slide level2">
+<h2>Where the deterministic model lies</h2>
+<p>At its lowest point, the resistant virus in the ODE is at <strong>2.4e-05 virions per mL</strong>, and then it rebounds.</p>
+<div class="fragment">
+<p>A real patient cannot carry a fraction of a virion.</p>
+<ul>
+<li>In the ODE, resistance is never truly zero, so whenever it is favoured it always wins.</li>
+<li>In reality a resistant mutant must <strong>arise</strong> and <strong>escape stochastic loss</strong> before the wild type is gone.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>That is evolutionary rescue from Day 1:</p>
+<p><span class="math display">\[
+P(\text{resistance}) \approx 1 - \exp\big(-\text{(mutants produced)} \times P(\text{establish})\big)
+\]</span></p>
+</div>
+</section>
+<section id="what-this-means-for-treatment" class="slide level2">
+<h2>What this means for treatment</h2>
+<ul>
+<li><strong>Combination therapy</strong> (e.g.&nbsp;HIV): resistance needs several mutations, so the “mutants produced” term collapses.</li>
+<li><strong>Adherence:</strong> missed doses move the drug concentration <em>through</em> the window, again and again.</li>
+<li><strong>Hit hard, or contain?</strong> Aggressive treatment removes competitors of resistant cells. Whether it helps or hurts is an open debate (Read, Day &amp; Huijben 2011, <em>PNAS</em>).</li>
+</ul>
+<aside class="notes">
+<p>Read et al.&nbsp;2011 “The evolution of drug resistance and the curious orthodoxy of aggressive chemotherapy”. Link back to the Uecker/Otto/Hermisson point from the ER deck: competition release.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="hit-hard-or-contain" class="slide level2 smaller">
+<h2>Hit hard, or contain?</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/treatment_strategies_cells.png" class="quarto-figure quarto-figure-center" height="360"></p>
+</figure>
+</div>
+<p><strong>Top:</strong> maximum dose removes the sensitive cells, and with them the competitors of the resistant cells. <strong>Bottom:</strong> treat only enough to keep the tumour or infection in check, and sensitive cells keep resistant cells suppressed. This is the idea behind <em>adaptive therapy</em> in cancer.</p>
+</section>
+<section id="competition-changes-the-answer" class="slide level2 smaller">
+<h2>Competition changes the answer</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><img data-src="img/uecker_competition.png"></p>
+</div><div class="column" style="width:45%;">
+<p>Rescue probability against treatment strength <span class="math inline">\(r\)</span> (Uecker, Otto &amp; Hermisson 2014):</p>
+<ul>
+<li><strong>No competition</strong> (squares): stronger treatment always lowers the chance of resistance, as on Day 1.</li>
+<li><strong>Sensitive and resistant cells compete</strong> (circles): the curve is no longer monotonic. Over a range of <span class="math inline">\(r\)</span>, <strong>stronger treatment makes resistance more likely</strong>, because it frees resources for the resistant cells.</li>
+</ul>
+</div></div>
+</section>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<ol type="1">
+<li><strong>Between hosts:</strong> the strain with the larger <span class="math inline">\(R_0\)</span> invades and wins. With a transmission–virulence trade-off that means <em>intermediate</em> virulence, <span class="math inline">\(\alpha^* = \gamma + \mu\)</span>.</li>
+<li><strong>Within a host:</strong> the same competition, now for target cells. Resistance is favoured above <span class="math inline">\(D_x\)</span>, and only doses above <span class="math inline">\(D_M\)</span> stop everything.</li>
+<li><strong>In both:</strong> <em>whether</em> the better strain appears is a branching-process question, and deterministic models get it wrong.</li>
+</ol>
+<p><strong>Tutorials:</strong> T3 (strain invasion), T4 (within-host). Derivations for Part 2 are in the extra slides at the end.</p>
+</section>
+<section id="pitch-2-the-model-3-min-per-team" class="slide level2">
+<h2>Pitch 2 — The model (3 min per team)</h2>
+<ol type="1">
+<li><strong>Model diagram:</strong> boxes and arrows, or a list of events with their rates</li>
+<li><strong>Parameters:</strong> values and sources, or toy values that you say are toy values</li>
+<li><strong>Reference case:</strong> what you compare against</li>
+<li><strong>Prediction:</strong> what you expect <em>before</em> running anything</li>
+</ol>
+<div class="fragment">
+<p><strong>Project hooks from today:</strong> a ladder of virulence strains · partial cross-immunity and coexistence · emergence checked with Gillespie · missed doses and pharmacokinetics · combination therapy · stochastic resistance within a host</p>
+</div>
+</section>
+<section id="references" class="slide level2 smaller scrollable">
+<h2>References</h2>
+<ul>
+<li>Alizon S, Hurford A, Mideo N, Van Baalen M (2009). Virulence evolution and the trade-off hypothesis. <em>J Evol Biol</em> 22:245–259.</li>
+<li>Angst DC, Tepekule B, Sun L, Bogos B, Bonhoeffer S (2021). Comparing treatment strategies to reduce antibiotic resistance in an in vitro epidemiological setting. <em>PNAS</em> 118:e2023467118.</li>
+<li>Uecker H, Otto SP, Hermisson J (2014). Evolutionary rescue in structured populations. <em>Am Nat</em> 183:E17–E35.</li>
+<li>Anderson RM, May RM (1982). Coevolution of hosts and parasites. <em>Parasitology</em> 85:411–426.</li>
+<li>Fenner F, Ratcliffe FN (1965). <em>Myxomatosis</em>. Cambridge University Press.</li>
+<li>Kerr PJ et al.&nbsp;(2012). Evolutionary history and attenuation of myxoma virus on two continents. <em>PLoS Pathog</em> 8:e1002950.</li>
+<li>Kerr PJ et al.&nbsp;(2017). Next step in the ongoing arms race between myxoma virus and wild rabbits in Australia is a novel disease phenotype. <em>PNAS</em> 114:9397–9402.</li>
+<li>Nowak MA, May RM (2000). <em>Virus Dynamics</em>. Oxford University Press.</li>
+<li>Perelson AS (2002). Modelling viral and immune system dynamics. <em>Nat Rev Immunol</em> 2:28–36.</li>
+<li>Read AF, Day T, Huijben S (2011). The evolution of drug resistance and the curious orthodoxy of aggressive chemotherapy. <em>PNAS</em> 108:10871–10877.</li>
+</ul>
+</section></section>
+<section>
+<section id="extra-slides" class="title-slide slide level1 center" data-background-color="#2C3E50">
+<h1>Extra slides</h1>
+<p>Derivations and further results for Part 2, for reference and for T4.</p>
+</section>
 <section id="the-same-structure-one-level-down" class="slide level2">
 <h2>The same structure, one level down</h2>
 <table class="caption-top">
@@ -572,46 +757,6 @@ P(\text{variant establishes}) \approx 1 - \exp\!\left(-\int u N \beta S I \;\max
 </tr>
 </tbody>
 </table>
-</section>
-<section id="the-target-cell-model" class="slide level2">
-<h2>The target-cell model</h2>
-<div class="columns">
-<div class="column" style="width:56%;">
-<p><img data-src="img/sk_target_cell_model.svg" style="width:100.0%"></p>
-</div><div class="column" style="width:44%;">
-<p><span class="math display">\[
-\begin{aligned}
-\frac{dT}{dt} &amp;= \underbrace{\lambda}_{\text{supply}} - \underbrace{dT}_{\text{death}} - \underbrace{\beta T V}_{\text{infection}} \\[4pt]
-\frac{dI}{dt} &amp;= \beta T V - \underbrace{\delta I}_{\text{death}} \\[4pt]
-\frac{dV}{dt} &amp;= \underbrace{p I}_{\text{release}} - \underbrace{c V}_{\text{clearance}}
-\end{aligned}
-\]</span></p>
-<p>Without virus: <span class="math inline">\(T_0 = \lambda/d\)</span>.</p>
-</div></div>
-</section>
-<section id="within-host-r_0" class="slide level2">
-<h2>Within-host <span class="math inline">\(R_0\)</span></h2>
-<p>Follow <strong>one infected cell</strong> in a fresh host:</p>
-
-<img data-src="img/sk_r0_chain.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"><p><span class="math display">\[
-R_0 = \underbrace{\frac{\lambda}{d}}_{\text{target cells}}\;\cdot\;
-\underbrace{\beta}_{\text{infection}}\;\cdot\;
-\underbrace{\frac{p}{\delta}}_{\text{virions per cell}}\;\cdot\;
-\underbrace{\frac{1}{c}}_{\text{virion lifetime}}
-\]</span></p>
-<aside class="notes">
-<p>Perelson 2002 Nat Rev Immunol; Nowak &amp; May 2000 “Virus Dynamics”. Read R0 as a chain: one infected cell makes p/delta virions, each lives 1/c and infects at rate beta*T0.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="within-host-r_0-step-by-step" class="slide level2 smaller">
 <h2>Within-host <span class="math inline">\(R_0\)</span>, step by step</h2>
@@ -652,30 +797,6 @@ T^* = \frac{\delta c}{\beta p} = \frac{T_0}{R_0}
 <div class="fragment">
 <p><strong>Keep this in mind:</strong> when treatment starts, target cells are <em>depleted</em>. That will matter in a few slides.</p>
 </div>
-</section>
-<section id="drug-and-resistance" class="slide level2 smaller">
-<h2>Drug and resistance</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<p><strong>What the drug does.</strong> Many antivirals (e.g.&nbsp;HIV reverse-transcriptase inhibitors) stop <em>new</em> cells from being infected. Cells that are already infected keep producing virus until they die.</p>
-<p>In the model: <span class="math inline">\(\beta \to (1 - \varepsilon)\beta\)</span>, where <span class="math inline">\(\varepsilon(D) = \dfrac{D}{D + \mathrm{IC}_{50}}\)</span> is the fraction of infections blocked at dose <span class="math inline">\(D\)</span>.</p>
-<p><strong>The resistant mutant</strong></p>
-<ul>
-<li>pays a fitness <strong>cost</strong> <span class="math inline">\(\kappa\)</span>: <span class="math inline">\(\beta_M = (1 - \kappa)\beta\)</span>,</li>
-<li>needs a <strong><span class="math inline">\(\rho\)</span>-fold</strong> higher dose: <span class="math inline">\(\varepsilon_M(D) = \dfrac{D}{D + \rho\,\mathrm{IC}_{50}}\)</span>,</li>
-<li>arises with probability <span class="math inline">\(u\)</span> per infection.</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="L3-pathogen-evolution_files/figure-revealjs/dose-response-1.png" width="576"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
 </section>
 <section id="how-many-mutants-before-treatment" class="slide level2 smaller">
 <h2>How many mutants before treatment?</h2>
@@ -766,15 +887,6 @@ R_M(D) = \frac{(1-\kappa)R_0\,\rho\,\mathrm{IC}_{50}}{D + \rho\,\mathrm{IC}_{50}
 </ul>
 </div>
 </section>
-<section id="four-dose-zones" class="slide level2">
-<h2>Four dose zones</h2>
-
-<img data-src="img/sk_dose_zones.svg" style="width:100.0%" class="r-stretch"><ul>
-<li><strong>Low dose:</strong> the drug barely matters, and the cheaper wild type wins.</li>
-<li><strong>Between <span class="math inline">\(D_x\)</span> and <span class="math inline">\(D_W\)</span>:</strong> both could grow alone, but the resistant strain has the larger <span class="math inline">\(R\)</span>, so it wins the competition (Part 1 logic).</li>
-<li><strong>Above <span class="math inline">\(D_M\)</span>:</strong> neither strain can replace itself, and the infection is cleared.</li>
-</ul>
-</section>
 <section id="the-selection-window-is-only-part-of-the-story" class="slide level2">
 <h2>The selection window is only part of the story</h2>
 
@@ -791,11 +903,6 @@ R_M(D) = \frac{(1-\kappa)R_0\,\rho\,\mathrm{IC}_{50}}{D + \rho\,\mathrm{IC}_{50}
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section>
-<section id="treatment-inside-the-window-20-ic50" class="slide level2">
-<h2>Treatment inside the window: 20 × IC<sub>50</sub></h2>
-
-<img data-src="L3-pathogen-evolution_files/figure-revealjs/timecourse-1.png" width="1056" class="r-stretch"><p>Both strains crash first, because target cells are depleted. The resistant strain then rebounds as target cells recover.</p>
 </section>
 <section id="why-both-strains-crash-first" class="slide level2 smaller">
 <h2>Why both strains crash first</h2>
@@ -819,66 +926,6 @@ R_M(D)\cdot\frac{T^*}{T_0} = \frac{R_M(D)}{R_0}
 <h2>Outcome after one year, by dose</h2>
 
 <img data-src="L3-pathogen-evolution_files/figure-revealjs/dose-scan-1.png" width="1056" class="r-stretch"></section>
-<section id="where-the-deterministic-model-lies" class="slide level2">
-<h2>Where the deterministic model lies</h2>
-<p>At its lowest point, the resistant virus in the ODE is at <strong>2.4e-05 virions per mL</strong>, and then it rebounds.</p>
-<div class="fragment">
-<p>A real patient cannot carry a fraction of a virion.</p>
-<ul>
-<li>In the ODE, resistance is never truly zero, so whenever it is favoured it always wins.</li>
-<li>In reality a resistant mutant must <strong>arise</strong> and <strong>escape stochastic loss</strong> before the wild type is gone.</li>
-</ul>
-</div>
-<div class="fragment">
-<p>That is evolutionary rescue from Day 1:</p>
-<p><span class="math display">\[
-P(\text{resistance}) \approx 1 - \exp\big(-\text{(mutants produced)} \times P(\text{establish})\big)
-\]</span></p>
-</div>
-</section>
-<section id="what-this-means-for-treatment" class="slide level2">
-<h2>What this means for treatment</h2>
-<ul>
-<li><strong>Combination therapy</strong> (e.g.&nbsp;HIV): resistance needs several mutations, so the “mutants produced” term collapses.</li>
-<li><strong>Adherence:</strong> missed doses move the drug concentration <em>through</em> the window, again and again.</li>
-<li><strong>Hit hard, or contain?</strong> Aggressive treatment removes competitors of resistant cells. Whether it helps or hurts is an open debate (Read, Day &amp; Huijben 2011, <em>PNAS</em>).</li>
-</ul>
-<aside class="notes">
-<p>Read et al.&nbsp;2011 “The evolution of drug resistance and the curious orthodoxy of aggressive chemotherapy”. Link back to the Uecker/Otto/Hermisson point from the ER deck: competition release.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="hit-hard-or-contain" class="slide level2 smaller">
-<h2>Hit hard, or contain?</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="img/treatment_strategies_cells.png" class="quarto-figure quarto-figure-center" height="360"></p>
-</figure>
-</div>
-<p><strong>Top:</strong> maximum dose removes the sensitive cells, and with them the competitors of the resistant cells. <strong>Bottom:</strong> treat only enough to keep the tumour or infection in check, and sensitive cells keep resistant cells suppressed. This is the idea behind <em>adaptive therapy</em> in cancer.</p>
-</section>
-<section id="competition-changes-the-answer" class="slide level2 smaller">
-<h2>Competition changes the answer</h2>
-<div class="columns">
-<div class="column" style="width:55%;">
-<p><img data-src="img/uecker_competition.png"></p>
-</div><div class="column" style="width:45%;">
-<p>Rescue probability against treatment strength <span class="math inline">\(r\)</span> (Uecker, Otto &amp; Hermisson 2014):</p>
-<ul>
-<li><strong>No competition</strong> (squares): stronger treatment always lowers the chance of resistance, as on Day 1.</li>
-<li><strong>Sensitive and resistant cells compete</strong> (circles): the curve is no longer monotonic. Over a range of <span class="math inline">\(r\)</span>, <strong>stronger treatment makes resistance more likely</strong>, because it frees resources for the resistant cells.</li>
-</ul>
-</div></div>
-</section>
 <section id="treatment-strategies-in-a-hospital" class="slide level2 smaller">
 <h2>Treatment strategies in a hospital</h2>
 <div class="quarto-figure quarto-figure-center">
@@ -887,42 +934,6 @@ P(\text{resistance}) \approx 1 - \exp\big(-\text{(mutants produced)} \times P(\t
 </figure>
 </div>
 <p>Angst et al.&nbsp;(2021) ran an <em>in vitro</em> hospital: wells of bacteria are “patients”, admitted, treated and discharged each day. They compared no treatment, monotherapy, combination therapy, cycling and mixing. In their setup combination therapy (F) kept resistance lowest.</p>
-</section>
-<section id="summary" class="slide level2">
-<h2>Summary</h2>
-<ol type="1">
-<li><strong>Between hosts:</strong> the strain with the larger <span class="math inline">\(R_0\)</span> invades and wins. With a transmission–virulence trade-off that means <em>intermediate</em> virulence, <span class="math inline">\(\alpha^* = \gamma + \mu\)</span>.</li>
-<li><strong>Within a host:</strong> the same competition, now for target cells. Resistance is favoured above <span class="math inline">\(D_x\)</span>, and only doses above <span class="math inline">\(D_M\)</span> stop everything.</li>
-<li><strong>In both:</strong> <em>whether</em> the better strain appears is a branching-process question, and deterministic models get it wrong.</li>
-</ol>
-<p><strong>Tutorials:</strong> T3 (strain invasion), T4 (within-host)</p>
-</section>
-<section id="pitch-2-the-model-3-min-per-team" class="slide level2">
-<h2>Pitch 2 — The model (3 min per team)</h2>
-<ol type="1">
-<li><strong>Model diagram:</strong> boxes and arrows, or a list of events with their rates</li>
-<li><strong>Parameters:</strong> values and sources, or toy values that you say are toy values</li>
-<li><strong>Reference case:</strong> what you compare against</li>
-<li><strong>Prediction:</strong> what you expect <em>before</em> running anything</li>
-</ol>
-<div class="fragment">
-<p><strong>Project hooks from today:</strong> a ladder of virulence strains · partial cross-immunity and coexistence · emergence checked with Gillespie · missed doses and pharmacokinetics · combination therapy · stochastic resistance within a host</p>
-</div>
-</section>
-<section id="references" class="slide level2 smaller scrollable">
-<h2>References</h2>
-<ul>
-<li>Alizon S, Hurford A, Mideo N, Van Baalen M (2009). Virulence evolution and the trade-off hypothesis. <em>J Evol Biol</em> 22:245–259.</li>
-<li>Angst DC, Tepekule B, Sun L, Bogos B, Bonhoeffer S (2021). Comparing treatment strategies to reduce antibiotic resistance in an in vitro epidemiological setting. <em>PNAS</em> 118:e2023467118.</li>
-<li>Uecker H, Otto SP, Hermisson J (2014). Evolutionary rescue in structured populations. <em>Am Nat</em> 183:E17–E35.</li>
-<li>Anderson RM, May RM (1982). Coevolution of hosts and parasites. <em>Parasitology</em> 85:411–426.</li>
-<li>Fenner F, Ratcliffe FN (1965). <em>Myxomatosis</em>. Cambridge University Press.</li>
-<li>Kerr PJ et al.&nbsp;(2012). Evolutionary history and attenuation of myxoma virus on two continents. <em>PLoS Pathog</em> 8:e1002950.</li>
-<li>Kerr PJ et al.&nbsp;(2017). Next step in the ongoing arms race between myxoma virus and wild rabbits in Australia is a novel disease phenotype. <em>PNAS</em> 114:9397–9402.</li>
-<li>Nowak MA, May RM (2000). <em>Virus Dynamics</em>. Oxford University Press.</li>
-<li>Perelson AS (2002). Modelling viral and immune system dynamics. <em>Nat Rev Immunol</em> 2:28–36.</li>
-<li>Read AF, Day T, Huijben S (2011). The evolution of drug resistance and the curious orthodoxy of aggressive chemotherapy. <em>PNAS</em> 108:10871–10877.</li>
-</ul>
 
 
 </section></section>
@@ -1266,7 +1277,7 @@ P(\text{resistance}) \approx 1 - \exp\big(-\text{(mutants produced)} \times P(\t
       }
         var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
         var mailtoRegex = new RegExp(/^mailto:/);
-          var filterRegex = new RegExp("https:\/\/s-peischl\.github\.io\/CompEpi_2026\/");
+          var filterRegex = new RegExp('/' + window.location.host + '/');
         var isInternal = (href) => {
             return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
         }
