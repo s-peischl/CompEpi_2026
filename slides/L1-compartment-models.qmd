@@ -435,7 +435,7 @@ $$
 
 This matches the simulation (0.1534 for both).
 
-## What herd immunity means
+## What herd immunity means {.smaller}
 
 **The idea:** immune people do not just protect themselves. They also *block chains of transmission* to others.
 

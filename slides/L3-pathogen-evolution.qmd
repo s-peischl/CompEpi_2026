@@ -311,17 +311,23 @@ $$
 Good project material: any of these caveats is a project. Point to the project menu, family C.
 :::
 
-## A variant arising during *one* epidemic
+## A variant arising during *one* epidemic {.smaller}
 
 There is no endemic equilibrium now. Mutants arise at rate $u \times$ (new infections) and must survive the branching phase from Day 1:
 
 $$
-P(\text{variant establishes}) \approx 1 - \exp\!\left(-\int u N \beta S I \;\max\!\Big[0,\; 1 - \tfrac{1}{R_0^{(m)} S(t)}\Big]\, dt\right)
+P(\text{variant establishes}) \approx 1 - \exp\!\Big(-\int \underbrace{u N \beta S I}_{\text{mutants made}} \;\cdot\; \underbrace{p_{\text{est}}(t)}_{\text{survive}}\; dt\Big)
+$$
+
+with the Day 1 establishment probability, evaluated at the current $S$:
+
+$$
+p_{\text{est}}(t) = \max\!\Big[0,\; 1 - \frac{1}{R_0^{(m)} S(t)}\Big]
 $$
 
 . . .
 
-- The establishment term needs $R_0^{(m)} S(t) > 1$, so a variant must arise **early**, before $S$ has dropped.
+- $p_{\text{est}} > 0$ needs $R_0^{(m)} S(t) > 1$, so a variant must arise **early**, before $S$ has dropped.
 - Many infections help (more chances), but they also use up $S$.
 
 ::: notes
@@ -380,17 +386,6 @@ The virus *uses up* target cells as it spreads. Like susceptibles in an epidemic
 Walk through the cycle once, pointing at each rate: lambda (supply), beta (infection), p (production), delta (death of infected cells), c (clearance of free virus). HIV numbers: infected cells live about 1 day, free virus about 1 hour (c ~ 23/day), each infected cell releases thousands of virions. The immune response is ignored here; adding it is a project.
 :::
 
-## The same structure, one level down
-
-| Between hosts | Within a host |
-|---|---|
-| susceptible people $S$ | uninfected target cells $T$ |
-| infected people $I$ | infected cells $I$ |
-| contacts | free virus $V$ |
-| recovery $\gamma$ | infected-cell death $\delta$ |
-| births $\mu$ | cell production $\lambda$ |
-| treatment of people | antiviral drugs |
-
 ## The target-cell model
 
 :::: {.columns}
@@ -410,11 +405,11 @@ Without virus: $T_0 = \lambda/d$.
 :::
 ::::
 
-## Within-host $R_0$
+## Within-host $R_0$ {.smaller}
 
 Follow **one infected cell** in a fresh host:
 
-![](img/sk_r0_chain.svg){width="80%" fig-align="center"}
+![](img/sk_r0_chain.svg){width="70%" fig-align="center"}
 
 $$
 R_0 = \underbrace{\frac{\lambda}{d}}_{\text{target cells}}\;\cdot\;
@@ -423,59 +418,17 @@ R_0 = \underbrace{\frac{\lambda}{d}}_{\text{target cells}}\;\cdot\;
 \underbrace{\frac{1}{c}}_{\text{virion lifetime}}
 $$
 
+The chronic infection settles at $T^* = T_0/R_0$, like $S^* = 1/R_0$ in SIR. With HIV-like values $R_0 \approx 9$, so only about 11% of target cells are left when treatment starts.
+
 ::: notes
 Perelson 2002 Nat Rev Immunol; Nowak & May 2000 "Virus Dynamics". Read R0 as a chain: one infected cell makes p/delta virions, each lives 1/c and infects at rate beta*T0.
 :::
-
-## Within-host $R_0$, step by step {.smaller}
-
-Follow **one infected cell** in a fresh host, with $T = T_0 = \lambda/d$ target cells:
-
-. . .
-
-1. It lives on average $1/\delta$ days and produces $p$ virions per day: **$p/\delta$ virions**.
-2. Each virion lives $1/c$ days and infects at rate $\beta T_0$: **$\beta T_0 / c$ infected cells per virion**.
-
-. . .
-
-Multiply:
-
-$$
-R_0 = \frac{p}{\delta} \cdot \frac{\beta T_0}{c} = \frac{\beta\,\lambda\,p}{d\,\delta\,c}
-$$
-
-. . .
-
-With HIV-like values ($\beta = 2\times10^{-7}$, $\lambda = 10^4$, $p = 1000$, $d = 0.01$, $\delta = 1$, $c = 23$):
-
-$$
-R_0 = \frac{2\times10^{-7}\cdot 10^4 \cdot 1000}{0.01 \cdot 1 \cdot 23} \approx 8.7
-$$
-
-## The chronic infection {.smaller}
-
-At equilibrium, $dV/dt = 0$ gives $V^* = p I^*/c$. Insert this into $dI/dt = 0$:
-
-$$
-\beta T^* \frac{p I^*}{c} = \delta I^*
-\quad\Rightarrow\quad
-T^* = \frac{\delta c}{\beta p} = \frac{T_0}{R_0}
-$$
-
-. . .
-
-- This is the same as $S^* = 1/R_0$ in SIR: the virus depletes target cells until each infected cell just replaces itself.
-- With $R_0 \approx 8.7$, only about 11% of target cells remain in chronic infection.
-
-. . .
-
-**Keep this in mind:** when treatment starts, target cells are *depleted*. That will matter in a few slides.
 
 ## Drug and resistance {.smaller}
 
 :::: {.columns}
 ::: {.column width="52%"}
-**What the drug does.** Many antivirals (e.g. HIV reverse-transcriptase inhibitors) stop *new* cells from being infected. Cells that are already infected keep producing virus until they die.
+**What the drug does.** Many antivirals stop *new* cells from being infected. Cells already infected keep producing virus until they die.
 
 In the model: $\beta \to (1 - \varepsilon)\beta$, where $\varepsilon(D) = \dfrac{D}{D + \mathrm{IC}_{50}}$ is the fraction of infections blocked at dose $D$.
 
@@ -483,7 +436,7 @@ In the model: $\beta \to (1 - \varepsilon)\beta$, where $\varepsilon(D) = \dfrac
 
 - pays a fitness **cost** $\kappa$: $\beta_M = (1 - \kappa)\beta$,
 - needs a **$\rho$-fold** higher dose: $\varepsilon_M(D) = \dfrac{D}{D + \rho\,\mathrm{IC}_{50}}$,
-- arises with probability $u$ per infection.
+- arises with probability $u$ per infection, so it is present *before* treatment at $I_M/I_W \approx u/\kappa$ (mutation–selection balance).
 :::
 ::: {.column width="48%"}
 ```{r}
@@ -531,6 +484,176 @@ DW <- (R0 - 1) * IC50
 DM <- rho * (R0M - 1) * IC50
 treat <- function(D, days = 365) as.data.frame(ode(eq, seq(0, days, 0.5), wh, replace(pars, "D", D)))
 ```
+
+## Four dose zones {.smaller}
+
+![](img/sk_dose_zones.svg){width="100%"}
+
+$$
+D_x = \frac{\rho\kappa\;\mathrm{IC}_{50}}{\rho(1-\kappa)-1}, \quad
+D_W = (R_0 - 1)\,\mathrm{IC}_{50}, \quad
+D_M = \rho\big((1-\kappa)R_0 - 1\big)\mathrm{IC}_{50}
+$$
+
+Between $D_x$ and $D_W$ both strains could grow alone, but the resistant one has the larger $R$ and wins: Part 1 logic. Derivations are in the extra slides.
+
+## Treatment inside the window: 20 × IC~50~
+
+```{r}
+#| label: timecourse
+#| fig-width: 11
+#| fig-height: 5.2
+tc <- treat(20)
+long <- pivot_longer(tc[, c("time", "VW", "VM")], -time, names_to = "virus", values_to = "V")
+ggplot(long, aes(time, pmax(V, 1e-3), colour = virus)) +
+  geom_line(linewidth = 1.5) +
+  scale_y_log10() +
+  scale_colour_manual(values = c(VW = col_wt, VM = col_rm),
+                      labels = c(VM = "resistant", VW = "wild type")) +
+  labs(x = "Days of treatment", y = "Virus per mL (log)", colour = NULL)
+```
+
+Both strains crash first, because target cells start depleted at $T^* = T_0/R_0$. The resistant strain then rebounds as target cells recover, over months.
+
+## Where the deterministic model lies
+
+At its lowest point, the resistant virus in the ODE is at **`r format(signif(min(tc$VM), 2), scientific = TRUE)` virions per mL**, and then it rebounds.
+
+. . .
+
+A real patient cannot carry a fraction of a virion.
+
+- In the ODE, resistance is never truly zero, so whenever it is favoured it always wins.
+- In reality a resistant mutant must **arise** and **escape stochastic loss** before the wild type is gone.
+
+. . .
+
+That is evolutionary rescue from Day 1:
+
+$$
+P(\text{resistance}) \approx 1 - \exp\big(-\text{(mutants produced)} \times P(\text{establish})\big)
+$$
+
+## What this means for treatment
+
+- **Combination therapy** (e.g. HIV): resistance needs several mutations, so the "mutants produced" term collapses.
+- **Adherence:** missed doses move the drug concentration *through* the window, again and again.
+- **Hit hard, or contain?** Aggressive treatment removes competitors of resistant cells. Whether it helps or hurts is an open debate (Read, Day & Huijben 2011, *PNAS*).
+
+::: notes
+Read et al. 2011 "The evolution of drug resistance and the curious orthodoxy of aggressive chemotherapy". Link back to the Uecker/Otto/Hermisson point from the ER deck: competition release.
+:::
+
+## Hit hard, or contain? {.smaller}
+
+![](img/treatment_strategies_cells.png){fig-align="center" height="360"}
+
+**Top:** maximum dose removes the sensitive cells, and with them the competitors of the resistant cells. **Bottom:** treat only enough to keep the tumour or infection in check, and sensitive cells keep resistant cells suppressed. This is the idea behind *adaptive therapy* in cancer.
+
+## Competition changes the answer {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/uecker_competition.png)
+:::
+::: {.column width="45%"}
+Rescue probability against treatment strength $r$ (Uecker, Otto & Hermisson 2014):
+
+- **No competition** (squares): stronger treatment always lowers the chance of resistance, as on Day 1.
+- **Sensitive and resistant cells compete** (circles): the curve is no longer monotonic. Over a range of $r$, **stronger treatment makes resistance more likely**, because it frees resources for the resistant cells.
+:::
+::::
+
+## Summary
+
+1. **Between hosts:** the strain with the larger $R_0$ invades and wins. With a transmission–virulence trade-off that means *intermediate* virulence, $\alpha^* = \gamma + \mu$.
+2. **Within a host:** the same competition, now for target cells. Resistance is favoured above $D_x$, and only doses above $D_M$ stop everything.
+3. **In both:** *whether* the better strain appears is a branching-process question, and deterministic models get it wrong.
+
+**Tutorials:** T3 (strain invasion), T4 (within-host). Derivations for Part 2 are in the extra slides at the end.
+
+## Pitch 2 — The model (3 min per team)
+
+1. **Model diagram:** boxes and arrows, or a list of events with their rates
+2. **Parameters:** values and sources, or toy values that you say are toy values
+3. **Reference case:** what you compare against
+4. **Prediction:** what you expect *before* running anything
+
+. . .
+
+**Project hooks from today:** a ladder of virulence strains · partial cross-immunity and coexistence · emergence checked with Gillespie · missed doses and pharmacokinetics · combination therapy · stochastic resistance within a host
+
+## References {.smaller .scrollable}
+
+- Alizon S, Hurford A, Mideo N, Van Baalen M (2009). Virulence evolution and the trade-off hypothesis. *J Evol Biol* 22:245–259.
+- Angst DC, Tepekule B, Sun L, Bogos B, Bonhoeffer S (2021). Comparing treatment strategies to reduce antibiotic resistance in an in vitro epidemiological setting. *PNAS* 118:e2023467118.
+- Uecker H, Otto SP, Hermisson J (2014). Evolutionary rescue in structured populations. *Am Nat* 183:E17–E35.
+- Anderson RM, May RM (1982). Coevolution of hosts and parasites. *Parasitology* 85:411–426.
+- Fenner F, Ratcliffe FN (1965). *Myxomatosis*. Cambridge University Press.
+- Kerr PJ et al. (2012). Evolutionary history and attenuation of myxoma virus on two continents. *PLoS Pathog* 8:e1002950.
+- Kerr PJ et al. (2017). Next step in the ongoing arms race between myxoma virus and wild rabbits in Australia is a novel disease phenotype. *PNAS* 114:9397–9402.
+- Nowak MA, May RM (2000). *Virus Dynamics*. Oxford University Press.
+- Perelson AS (2002). Modelling viral and immune system dynamics. *Nat Rev Immunol* 2:28–36.
+- Read AF, Day T, Huijben S (2011). The evolution of drug resistance and the curious orthodoxy of aggressive chemotherapy. *PNAS* 108:10871–10877.
+
+# Extra slides {background-color="#2C3E50"}
+
+Derivations and further results for Part 2, for reference and for T4.
+
+## The same structure, one level down
+
+| Between hosts | Within a host |
+|---|---|
+| susceptible people $S$ | uninfected target cells $T$ |
+| infected people $I$ | infected cells $I$ |
+| contacts | free virus $V$ |
+| recovery $\gamma$ | infected-cell death $\delta$ |
+| births $\mu$ | cell production $\lambda$ |
+| treatment of people | antiviral drugs |
+
+## Within-host $R_0$, step by step {.smaller}
+
+Follow **one infected cell** in a fresh host, with $T = T_0 = \lambda/d$ target cells:
+
+. . .
+
+1. It lives on average $1/\delta$ days and produces $p$ virions per day: **$p/\delta$ virions**.
+2. Each virion lives $1/c$ days and infects at rate $\beta T_0$: **$\beta T_0 / c$ infected cells per virion**.
+
+. . .
+
+Multiply:
+
+$$
+R_0 = \frac{p}{\delta} \cdot \frac{\beta T_0}{c} = \frac{\beta\,\lambda\,p}{d\,\delta\,c}
+$$
+
+. . .
+
+With HIV-like values ($\beta = 2\times10^{-7}$, $\lambda = 10^4$, $p = 1000$, $d = 0.01$, $\delta = 1$, $c = 23$):
+
+$$
+R_0 = \frac{2\times10^{-7}\cdot 10^4 \cdot 1000}{0.01 \cdot 1 \cdot 23} \approx 8.7
+$$
+
+## The chronic infection {.smaller}
+
+At equilibrium, $dV/dt = 0$ gives $V^* = p I^*/c$. Insert this into $dI/dt = 0$:
+
+$$
+\beta T^* \frac{p I^*}{c} = \delta I^*
+\quad\Rightarrow\quad
+T^* = \frac{\delta c}{\beta p} = \frac{T_0}{R_0}
+$$
+
+. . .
+
+- This is the same as $S^* = 1/R_0$ in SIR: the virus depletes target cells until each infected cell just replaces itself.
+- With $R_0 \approx 8.7$, only about 11% of target cells remain in chronic infection.
+
+. . .
+
+**Keep this in mind:** when treatment starts, target cells are *depleted*. That will matter in a few slides.
 
 ## How many mutants before treatment? {.smaller}
 
@@ -601,14 +724,6 @@ $$
 - $D_x$ is small when the cost $\kappa$ is small: **cheap resistance is favoured by almost any dose**.
 - $D_x$ exists only if $\rho(1-\kappa) > 1$, i.e. resistance must outweigh its cost.
 
-## Four dose zones
-
-![](img/sk_dose_zones.svg){width="100%"}
-
-- **Low dose:** the drug barely matters, and the cheaper wild type wins.
-- **Between $D_x$ and $D_W$:** both could grow alone, but the resistant strain has the larger $R$, so it wins the competition (Part 1 logic).
-- **Above $D_M$:** neither strain can replace itself, and the infection is cleared.
-
 ## The selection window is only part of the story
 
 ```{r}
@@ -633,24 +748,6 @@ ggplot(reff, aes(dose, R, colour = virus)) +
 ::: notes
 Classical MSW (Drlica): between the MIC of the wild type and the MIC of the mutant. But in competition, the mutant already wins above D_x, because it has the larger R (same logic as Part 1). Below D_W the wild type would persist alone, but it is outcompeted.
 :::
-
-## Treatment inside the window: 20 × IC~50~
-
-```{r}
-#| label: timecourse
-#| fig-width: 11
-#| fig-height: 5.2
-tc <- treat(20)
-long <- pivot_longer(tc[, c("time", "VW", "VM")], -time, names_to = "virus", values_to = "V")
-ggplot(long, aes(time, pmax(V, 1e-3), colour = virus)) +
-  geom_line(linewidth = 1.5) +
-  scale_y_log10() +
-  scale_colour_manual(values = c(VW = col_wt, VM = col_rm),
-                      labels = c(VM = "resistant", VW = "wild type")) +
-  labs(x = "Days of treatment", y = "Virus per mL (log)", colour = NULL)
-```
-
-Both strains crash first, because target cells are depleted. The resistant strain then rebounds as target cells recover.
 
 ## Why both strains crash first {.smaller}
 
@@ -692,89 +789,8 @@ ggplot(scan, aes(dose, pmax(V, 1e-3), colour = virus)) +
        y = "Virus per mL after 1 year (log)", colour = NULL)
 ```
 
-## Where the deterministic model lies
-
-At its lowest point, the resistant virus in the ODE is at **`r format(signif(min(tc$VM), 2), scientific = TRUE)` virions per mL**, and then it rebounds.
-
-. . .
-
-A real patient cannot carry a fraction of a virion.
-
-- In the ODE, resistance is never truly zero, so whenever it is favoured it always wins.
-- In reality a resistant mutant must **arise** and **escape stochastic loss** before the wild type is gone.
-
-. . .
-
-That is evolutionary rescue from Day 1:
-
-$$
-P(\text{resistance}) \approx 1 - \exp\big(-\text{(mutants produced)} \times P(\text{establish})\big)
-$$
-
-## What this means for treatment
-
-- **Combination therapy** (e.g. HIV): resistance needs several mutations, so the "mutants produced" term collapses.
-- **Adherence:** missed doses move the drug concentration *through* the window, again and again.
-- **Hit hard, or contain?** Aggressive treatment removes competitors of resistant cells. Whether it helps or hurts is an open debate (Read, Day & Huijben 2011, *PNAS*).
-
-::: notes
-Read et al. 2011 "The evolution of drug resistance and the curious orthodoxy of aggressive chemotherapy". Link back to the Uecker/Otto/Hermisson point from the ER deck: competition release.
-:::
-
-## Hit hard, or contain? {.smaller}
-
-![](img/treatment_strategies_cells.png){fig-align="center" height="360"}
-
-**Top:** maximum dose removes the sensitive cells, and with them the competitors of the resistant cells. **Bottom:** treat only enough to keep the tumour or infection in check, and sensitive cells keep resistant cells suppressed. This is the idea behind *adaptive therapy* in cancer.
-
-## Competition changes the answer {.smaller}
-
-:::: {.columns}
-::: {.column width="55%"}
-![](img/uecker_competition.png)
-:::
-::: {.column width="45%"}
-Rescue probability against treatment strength $r$ (Uecker, Otto & Hermisson 2014):
-
-- **No competition** (squares): stronger treatment always lowers the chance of resistance, as on Day 1.
-- **Sensitive and resistant cells compete** (circles): the curve is no longer monotonic. Over a range of $r$, **stronger treatment makes resistance more likely**, because it frees resources for the resistant cells.
-:::
-::::
-
 ## Treatment strategies in a hospital {.smaller}
 
 ![](img/angst_hospital.png){fig-align="center" height="370"}
 
 Angst et al. (2021) ran an *in vitro* hospital: wells of bacteria are "patients", admitted, treated and discharged each day. They compared no treatment, monotherapy, combination therapy, cycling and mixing. In their setup combination therapy (F) kept resistance lowest.
-
-## Summary
-
-1. **Between hosts:** the strain with the larger $R_0$ invades and wins. With a transmission–virulence trade-off that means *intermediate* virulence, $\alpha^* = \gamma + \mu$.
-2. **Within a host:** the same competition, now for target cells. Resistance is favoured above $D_x$, and only doses above $D_M$ stop everything.
-3. **In both:** *whether* the better strain appears is a branching-process question, and deterministic models get it wrong.
-
-**Tutorials:** T3 (strain invasion), T4 (within-host)
-
-## Pitch 2 — The model (3 min per team)
-
-1. **Model diagram:** boxes and arrows, or a list of events with their rates
-2. **Parameters:** values and sources, or toy values that you say are toy values
-3. **Reference case:** what you compare against
-4. **Prediction:** what you expect *before* running anything
-
-. . .
-
-**Project hooks from today:** a ladder of virulence strains · partial cross-immunity and coexistence · emergence checked with Gillespie · missed doses and pharmacokinetics · combination therapy · stochastic resistance within a host
-
-## References {.smaller .scrollable}
-
-- Alizon S, Hurford A, Mideo N, Van Baalen M (2009). Virulence evolution and the trade-off hypothesis. *J Evol Biol* 22:245–259.
-- Angst DC, Tepekule B, Sun L, Bogos B, Bonhoeffer S (2021). Comparing treatment strategies to reduce antibiotic resistance in an in vitro epidemiological setting. *PNAS* 118:e2023467118.
-- Uecker H, Otto SP, Hermisson J (2014). Evolutionary rescue in structured populations. *Am Nat* 183:E17–E35.
-- Anderson RM, May RM (1982). Coevolution of hosts and parasites. *Parasitology* 85:411–426.
-- Fenner F, Ratcliffe FN (1965). *Myxomatosis*. Cambridge University Press.
-- Kerr PJ et al. (2012). Evolutionary history and attenuation of myxoma virus on two continents. *PLoS Pathog* 8:e1002950.
-- Kerr PJ et al. (2017). Next step in the ongoing arms race between myxoma virus and wild rabbits in Australia is a novel disease phenotype. *PNAS* 114:9397–9402.
-- Nowak MA, May RM (2000). *Virus Dynamics*. Oxford University Press.
-- Perelson AS (2002). Modelling viral and immune system dynamics. *Nat Rev Immunol* 2:28–36.
-- Read AF, Day T, Huijben S (2011). The evolution of drug resistance and the curious orthodoxy of aggressive chemotherapy. *PNAS* 108:10871–10877.

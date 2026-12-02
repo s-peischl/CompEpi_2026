@@ -449,29 +449,18 @@ A resistant mutant with a 5% advantage is lost about 90% of the time.
 
 ## Counting mutants
 
-:::: {.columns}
-::: {.column width="55%"}
-1. Sensitive cells produced during the decline:
-$\displaystyle\sum_t N(1-r)^t \approx \frac{N}{r}$
-
-2. Resistant mutants arising: $\dfrac{Nu}{r}$
-
+1. Sensitive cells produced during the decline: $\;\sum_t N(1-r)^t \approx N/r$.
+2. Resistant mutants arising: $Nu/r$.
 3. Each establishes with probability $2s$.
-
 4. The number of successful mutants is roughly Poisson with mean $2Nus/r$.
-:::
-::: {.column width="45%"}
+
 . . .
 
 $$
-P(\text{rescue}) \approx 1 - \exp\!\left(-\frac{2Nus}{r}\right)
+P(\text{rescue}) \approx 1 - \exp\!\left(-\frac{2Nus}{r}\right) \qquad \text{(Orr \& Unckless 2014)}
 $$
 
-Orr & Unckless (2014)
-
 The whole answer is one number: $\theta = 2Nus/r$.
-:::
-::::
 
 ## Simulation vs. theory
 
